@@ -260,12 +260,9 @@
   }
   .ethos-photo {
     aspect-ratio: 4/5;
-    background:
-      repeating-linear-gradient(
-        45deg,
-        color-mix(in oklch, var(--ink) 8%, var(--bone-warm)) 0 8px,
-        var(--bone-warm) 8px 16px
-      );
+    background-image: url("assets/about-photo.jpg");
+    background-size: cover;
+    background-position: center;
     border: 1px solid var(--line);
     border-radius: 4px;
     position: relative;
@@ -888,7 +885,6 @@
 
   <div class="ethos">
     <div class="ethos-photo">
-      <div class="photo-cap">photo · cole working with athlete · 4×5</div>
     </div>
     <div class="ethos-text">
       <p class="pull">My care is <em>science-based.</em> You won't see modalities that just kill the hour.</p>
