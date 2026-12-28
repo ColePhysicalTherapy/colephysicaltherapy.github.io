@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Run by Heart Rate Without Looking at a Screen | Running By Heart Rate Zone
+    </title>
+    <meta
+      name="description"
+      content="Run with your phone in your pocket. Set an upper limit on Android, listen for the return to your zone and check the reading afterward on the graph."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/running-by-heart-rate-zone/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Run by Heart Rate Without Looking at a Screen"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/running-by-heart-rate-zone/"
+    />
+    <meta
+      property="og:description"
+      content="Run with your phone in your pocket. Set an upper limit on Android, listen for the return to your zone and check the reading afterward on the graph."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+      .topic {
+        display: block;
+        font:
+          700 var(--small)/1.4 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--accent);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>
+          <span class="topic">Running By Heart Rate Zone</span> Run by Heart
+          Rate Without Looking at a Screen
+        </h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          To run by heart rate zone without looking at a screen, set a range in
+          Pacer and let your Android phone tell you when you leave it. Audio
+          Heart Rate gets the readings from a Bluetooth chest strap, so the
+          phone can stay in your pocket with the screen off.
+        </p>
+        <p>
+          I make this app. The part I want you to listen for is the second thing
+          it says. After “Slow down.” you can hear “On target.” and the number.
+          Now you know when you’re back in range, too.
+          <a
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Drunning-by-heart-rate-zone"
+            >Audio HR on Google Play</a
+          >
+        </p>
+        <h2>Pick what’s worth interrupting a song for</h2>
+        <p>
+          Say I have a range of 130 to 140 beats per minute (BPM). Just an
+          example. I could listen to my heart rate every 15 seconds. That’s four
+          numbers a minute. How many times do I want to hear 135 in one song?
+        </p>
+        <p>Maybe once. Maybe never.</p>
+        <p>
+          In Pacer I can turn off the regular readings and leave the alerts on.
+          If I only care about the top end, I can turn off the lower limit too.
+          Here’s what that changes with those same numbers.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What I set</th>
+              <th scope="col">Below 130</th>
+              <th scope="col">Above 140</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Both limits</td>
+              <td>“Push harder.”</td>
+              <td>“Slow down.”</td>
+            </tr>
+            <tr>
+              <td>Upper only</td>
+              <td>In range</td>
+              <td>“Slow down.”</td>
+            </tr>
+            <tr>
+              <td>Lower only</td>
+              <td>“Push harder.”</td>
+              <td>In range</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Those are the words after the number with the default alerts. You can
+          also leave both limits on and turn off the alerts if you just want to
+          hear the number on a schedule.
+        </p>
+        <h2>Set up one run you can repeat</h2>
+        <p>
+          Tap <strong>Pacer</strong>, then the pencil beside the preset button.
+          That opens <strong>Mode Settings</strong>. If you have a preset you
+          want to start from, load it before you open the pencil. Loading one
+          brings in its settings.
+        </p>
+        <ol>
+          <li>
+            Put your lower and upper numbers in <strong>Min HR</strong> and
+            <strong>Max HR</strong>. Turn off either limit you don’t want.
+          </li>
+          <li>
+            Switch on <strong>Out-of-zone Alerts</strong>. Set
+            <strong>Alert every</strong> to 30 seconds if you want reminders
+            that far apart while you’re outside the range.
+          </li>
+          <li>
+            Turn <strong>HR Announcements</strong> off for an alerts-only run.
+            If you’d like the numbers too, leave it on and set
+            <strong>Announce every</strong>.
+          </li>
+          <li>
+            Pick a <strong>Time limit</strong> if you want the app to end the
+            run for you. Turn it off to keep going until you tap Stop. If you
+            add a warm-up, the time limit starts after it.
+          </li>
+          <li>
+            Tap <strong>Save Preset</strong> and name it. I’d put the limits
+            right in the name. Go back to the main screen.
+          </li>
+        </ol>
+        <h2>One last look at the phone</h2>
+        <p>
+          Put the strap on and turn on Bluetooth. Tap <strong>Connect</strong>,
+          allow the scan and look for <strong>HR streaming</strong>. Wait for an
+          actual reading. The strap has to broadcast the standard Bluetooth Low
+          Energy Heart Rate Service. A strap that only uses ANT+ won’t connect.
+        </p>
+        <p>
+          Tap <strong>Start</strong>. If you’re trying the app with headphones
+          for the first time, I’d do a short check with scheduled readings
+          turned on and the warm-up off. Start the music, wait for a number,
+          turn off the screen and listen again.
+        </p>
+        <p>
+          If the song drowns out the voice, tap the gear and check
+          <strong>Master Volume</strong> in Global Settings. Try it with the
+          music paused. If you hear the voice then, repeat the check with the
+          song playing at a lower volume. When you’re done, go back to the
+          preset you saved for your run.
+        </p>
+        <h2>Three reasons for a quiet stretch</h2>
+        <p>
+          One, you’re in range. With scheduled readings off there can be a whole
+          lot of silence between alerts.
+        </p>
+        <p>
+          Two, the app is waiting. The warm-up holds off the regular readings
+          and alerts. The <strong>Interval switch grace period</strong> also
+          holds the alerts when pacing starts. It does that again after a
+          reconnect.
+        </p>
+        <p>
+          Three, the app has lost the reading. Check the strap’s contact if the
+          number disappears. If the Bluetooth signal drops, Audio HR tries to
+          reconnect during the workout. If that fails, tap
+          <strong>Connect</strong> again. You’ll need a reading to get a new
+          range alert.
+        </p>
+        <h2>What was that number back there?</h2>
+        <p>
+          Tap <strong>Stop</strong> and the summary opens. You can come back to
+          the run from <strong>History</strong>. Open the session, tap the graph
+          to make it bigger and drag your finger along the line. The label gives
+          you a time and a heart rate.
+        </p>
+        <p>
+          Say you remember hearing “Slow down.” about ten minutes in. Slide over
+          to ten minutes. Move your finger a little to the right and you can see
+          where the readings come back under your upper limit. If the limit was
+          140, a reading of exactly 140 counts.
+        </p>
+        <p>
+          I’d put a note on the run if there’s a spot I want to remember.
+          “Turned around at ten minutes” tells me where to look on the graph the
+          next time I open it. You can do that, use Pacer and go back through
+          your runs for free with ads.
+        </p>
+        <p>
+          <a
+            class="play"
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Drunning-by-heart-rate-zone"
+            >Get Audio HR on Google Play</a
+          >
+        </p>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/zone-2-alarm/"
+              >Zone 2 Alarm on Android Without a Watch</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/treadmill-heart-rate-sensor/"
+              >Chest Strap Heart Rate on Any Treadmill</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>

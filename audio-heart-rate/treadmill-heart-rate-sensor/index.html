@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Chest Strap Heart Rate on Any Treadmill | Treadmill Heart Rate Sensor
+    </title>
+    <meta
+      name="description"
+      content="Hear your Bluetooth chest strap on a treadmill without pairing it to the console. Set up Big Display Mode or let Android call out your heart rate."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/treadmill-heart-rate-sensor/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Chest Strap Heart Rate on Any Treadmill"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/treadmill-heart-rate-sensor/"
+    />
+    <meta
+      property="og:description"
+      content="Hear your Bluetooth chest strap on a treadmill without pairing it to the console. Set up Big Display Mode or let Android call out your heart rate."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+      .topic {
+        display: block;
+        font:
+          700 var(--small)/1.4 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--accent);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>
+          <span class="topic">Treadmill Heart Rate Sensor</span> Chest Strap
+          Heart Rate on Any Treadmill
+        </h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          You can use a Bluetooth chest strap as your treadmill heart rate
+          sensor even if the treadmill has no Bluetooth at all. Connect the
+          strap to Audio Heart Rate on your Android phone and put the phone on
+          the console or listen to the readings with the screen off.
+        </p>
+        <p>
+          I make this app. The treadmill doesn’t get the number from Audio HR.
+          The phone does. So you can use this setup on a machine that has no
+          place to show a heart rate.
+          <a
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dtreadmill-heart-rate-sensor"
+            >Audio HR on Google Play</a
+          >
+        </p>
+        <h2>Which screen are you looking at?</h2>
+        <p>
+          Say you’re looking at the treadmill and there’s a heart with two
+          dashes next to it. Then you look at the phone and see 135. Is that a
+          problem?
+        </p>
+        <p>
+          If you wanted to hear 135, you’re all set. If you wanted 135 in that
+          little box on the treadmill, you’re looking for a connection to the
+          machine itself. You can leave the treadmill’s display out of the setup
+          I’m describing here.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What you want</th>
+              <th scope="col">Where to look</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A large number and timer</td>
+              <td>Big Display Mode on the phone</td>
+            </tr>
+            <tr>
+              <td>The number read out loud</td>
+              <td>HR Announcements</td>
+            </tr>
+            <tr>
+              <td>A number on the treadmill itself</td>
+              <td>The treadmill’s own instructions</td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>Connect before you start the belt</h2>
+        <p>
+          I’d do the whole setup with the treadmill stopped. You can even do it
+          in another room.
+        </p>
+        <ol>
+          <li>
+            Put the strap on and check the contact against your skin. Turn on
+            Bluetooth on the phone.
+          </li>
+          <li>
+            Open Audio HR and tap <strong>Connect</strong> at the bottom. Give
+            Android permission to scan when it asks.
+          </li>
+          <li>
+            Look for <strong>HR streaming</strong> and the big number in beats
+            per minute (BPM). Wait for that number. You can have the timer
+            running without a reading.
+          </li>
+          <li>
+            Tap <strong>Pacer</strong> for one continuous stretch. Open the
+            pencil beside the preset button. Under <strong>Display</strong>,
+            switch on <strong>Big Display Mode</strong>.
+          </li>
+          <li>
+            Turn on <strong>HR Announcements</strong>. Set
+            <strong>Announce every</strong> to 15 seconds for this example. Save
+            the setup with <strong>Save Preset</strong>, go back and tap
+            <strong>Start</strong>.
+          </li>
+        </ol>
+        <p>
+          Now you have a full-screen number and timer and a big Stop button.
+          That button stops the workout in Audio HR. Use the treadmill’s
+          controls for the belt.
+        </p>
+        <h2>Can I leave the phone in my pocket?</h2>
+        <p>
+          Yes. You can turn the screen off. For a quick sound check, leave the
+          warm-up off and listen for two readings. If you turned the warm-up on,
+          the regular numbers start after it.
+        </p>
+        <p>
+          Try it again with your music playing. If you can hear the song and
+          miss the number, pause the song and listen for the next one. The gear
+          on the main screen opens <strong>Global Settings</strong>.
+          <strong>Master Volume</strong> there changes both the voice and the
+          beeps. Check your phone’s media volume too.
+        </p>
+        <p>
+          If you’d just as soon hear the whole song, you can turn off regular
+          readings and use <strong>Out-of-zone Alerts</strong> instead. Put a
+          number in <strong>Max HR</strong> under Pacer’s pencil. Turn off
+          <strong>Min HR</strong> if you only want the upper limit.
+        </p>
+        <p>
+          Say I pick 140. At 141 I can hear “141. Slow down.” When I come back
+          to 140 after that alert I can hear “On target. 140.” The app leaves
+          the speed and incline up to you.
+        </p>
+        <h2>The timer is moving but the number disappeared</h2>
+        <p>
+          Look at the phone’s status line. If the signal drops during a workout,
+          Audio HR tries to reconnect. If it says
+          <strong>Reconnect failed</strong>, tap Connect again. Check the
+          strap’s power and contact before you try again.
+        </p>
+        <p>
+          If you’ve never seen a reading, check what the strap broadcasts. You
+          need the standard Bluetooth Low Energy Heart Rate Service. An ANT+
+          only strap won’t do it. You can check the strap with just the phone.
+          That takes the treadmill out of the question completely.
+        </p>
+        <p>
+          If the number comes back and the voice is still quiet, give it a
+          little time. The <strong>Interval switch grace period</strong> holds
+          the range alerts after a reconnect. The scheduled numbers follow the
+          interval you set under Announce every.
+        </p>
+        <h2>Where was I when I changed the speed?</h2>
+        <p>
+          If you change the speed on a schedule, you can use
+          <strong>Simple</strong> to mark the switches. Say you want 40 seconds
+          at one speed and 20 seconds at another. Set
+          <strong>Work interval</strong> to 40 seconds and
+          <strong>Rest interval</strong> to 20. Set
+          <strong>Limit rounds</strong> to the number of repeats you want.
+        </p>
+        <p>
+          Listen for the countdown beeps. You handle the speed change yourself.
+          The app knows when the timer switched. It has no idea when you pushed
+          the button on the treadmill.
+        </p>
+        <p>
+          Afterward open the session in <strong>History</strong>. In the graph,
+          the work intervals are red and the rests are blue. Drag along the line
+          to read the time and heart rate at a switch. You can also see separate
+          averages for work and rest when you have readings for both.
+        </p>
+        <p>
+          I’d put the two speeds in the notes. Otherwise you’ve got a very nice
+          graph and a small guessing game the next time you open it. Pacer,
+          Simple and History are free with ads.
+        </p>
+        <p>
+          <a
+            class="play"
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dtreadmill-heart-rate-sensor"
+            >Get Audio HR on Google Play</a
+          >
+        </p>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/talking-heart-rate-monitor/"
+              >Talking Heart Rate Monitor: Phone Plus Chest Strap</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/norwegian-4x4-timer-app/"
+              >Norwegian 4x4 Timer That Reads Your Strap (Android)</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>

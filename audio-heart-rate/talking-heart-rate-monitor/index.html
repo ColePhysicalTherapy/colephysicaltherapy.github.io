@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Talking Heart Rate Monitor: Phone Plus Chest Strap</title>
+    <meta
+      name="description"
+      content="Connect a Bluetooth chest strap to Android and hear your heart rate every 15 seconds. Choose when Audio HR speaks and check a missing reading."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/talking-heart-rate-monitor/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Talking Heart Rate Monitor: Phone Plus Chest Strap"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/talking-heart-rate-monitor/"
+    />
+    <meta
+      property="og:description"
+      content="Connect a Bluetooth chest strap to Android and hear your heart rate every 15 seconds. Choose when Audio HR speaks and check a missing reading."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        overflow-wrap: normal;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>Talking Heart Rate Monitor: Phone Plus Chest Strap</h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          A Bluetooth chest strap and an Android phone can give you a talking
+          heart rate monitor. Connect the strap in Audio Heart Rate, choose how
+          often you want to hear your heart rate and turn the screen off.
+        </p>
+        <p>
+          I make this app. I can have it say the number every 15 seconds. I can
+          also go a whole stretch without hearing a thing until a reading goes
+          over a limit I picked.
+          <a
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dtalking-heart-rate-monitor"
+            >Audio HR on Google Play</a
+          >
+        </p>
+        <h2>Get one number first</h2>
+        <p>
+          Put the strap on. Turn Bluetooth on, open Audio HR and tap
+          <strong>Connect</strong> at the bottom. Give the app permission to
+          scan when Android asks. I look for two things before I mess with the
+          voice at all.
+        </p>
+        <p>
+          One is <strong>HR streaming</strong> on the status line. The other is
+          the big number above the letters BPM. That’s beats per minute. If
+          you’re missing the number, changing the voice is going to be a very
+          quiet experiment.
+        </p>
+        <p>
+          The strap has to broadcast the standard Bluetooth Low Energy Heart
+          Rate Service. Look for that in the specs if you already have a
+          monitor. Sometimes it’s listed as 180D. An ANT+ only strap won’t work.
+          A watch that broadcasts that Bluetooth service can send the number
+          too.
+        </p>
+        <p>
+          If nothing comes up, check that the strap has power, that it’s making
+          contact and that Audio HR has permission to look for it. Get the
+          number on the screen before you put the phone in your pocket.
+        </p>
+        <h2>How often do you actually want to hear it?</h2>
+        <p>
+          Say you want to hear the number four times a minute. Here’s how I’d
+          set that up.
+        </p>
+        <ol>
+          <li>
+            Tap <strong>Pacer</strong>. That’s the mode for one continuous
+            stretch.
+          </li>
+          <li>
+            Tap the pencil next to the preset button. This opens
+            <strong>Mode Settings</strong>.
+          </li>
+          <li>
+            Turn on <strong>HR Announcements</strong> and put 15 seconds in
+            <strong>Announce every</strong>.
+          </li>
+          <li>
+            Turn off <strong>Out-of-zone Alerts</strong> for this example. For a
+            quick check, leave the warm-up off too.
+          </li>
+          <li>
+            Tap <strong>Save Preset</strong>, give it a name and go back. Tap
+            <strong>Start</strong> with the strap connected.
+          </li>
+        </ol>
+        <p>
+          Listen for the number. Once you’ve heard it, switch off the screen and
+          listen for the next one. If you decide 15 seconds is way too often,
+          change that one field. With a warm-up turned on, the scheduled
+          readings wait until it’s over.
+        </p>
+        <h2>I only want to know when I’ve gone over</h2>
+        <p>
+          That’s a separate switch. Go back to Pacer’s pencil and set
+          <strong>Max HR</strong> to the number you care about. Turn off
+          <strong>Min HR</strong>. Turn on <strong>Out-of-zone Alerts</strong>.
+          Now you can turn off HR Announcements and still hear the alert.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What I want to hear</th>
+              <th scope="col">Readings</th>
+              <th scope="col">Alerts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Just the number</td>
+              <td>On</td>
+              <td>Off</td>
+            </tr>
+            <tr>
+              <td>Just changes and reminders</td>
+              <td>Off</td>
+              <td>On</td>
+            </tr>
+            <tr>
+              <td>Both</td>
+              <td>On</td>
+              <td>On</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Say I use 140 as the upper limit. Those are example settings. At 140
+          I’m still in range. A reading of 141 can get me “141. Slow down.” If
+          the next reading brings me back to 139 after that alert, I can hear
+          “On target. 139.”
+        </p>
+        <p>
+          Notice where the number went. On the way out you hear the number
+          first. Coming back, you get the words first. If you set a lower limit
+          too, the other alert is “Push harder.” after the number.
+        </p>
+        <h2>The number changed. Why didn’t it say anything?</h2>
+        <p>
+          A reading on the screen and a scheduled announcement are two different
+          events. If you set the app to talk every 30 seconds, there’s plenty of
+          time to see a different number before you hear one.
+        </p>
+        <p>
+          Alerts have their own timing.
+          <strong>Interval switch grace period</strong> holds them for a bit at
+          the start and after a reconnect. <strong>Alert every</strong> controls
+          how often you get reminded while you’re outside the range. Changing
+          that to 15 seconds won’t get you a reading every 15 seconds while
+          you’re in range.
+        </p>
+        <p>
+          If the signal drops during a workout, Audio HR tries to reconnect.
+          Check the status line again. If you see
+          <strong>Reconnect failed</strong>, tap <strong>Connect</strong>. A
+          blank reading gives the voice nothing to read.
+        </p>
+        <h2>Try it with the music playing</h2>
+        <p>
+          Tap the gear and look for <strong>Master Volume</strong> in Global
+          Settings. That slider controls both the voice and the beeps. Check the
+          phone’s media volume too.
+        </p>
+        <p>
+          I’d play the same song through the same headphones you plan to use and
+          wait for two readings. Can you hear the number? Does the song pause?
+          Try it once with the music stopped if you’re having trouble picking
+          out the voice.
+        </p>
+        <p>
+          If you see <strong>Pause other audio</strong> in Global Settings, turn
+          it on to ask the music player to pause during a cue. Turn it off to
+          ask for quieter music while the voice plays. Try it with the player
+          you use. You may still get a pause.
+        </p>
+        <p>
+          Pacer is free with ads. If you want to change the words, that’s
+          Premium. Tap the music note to open Announcements. In a custom phrase,
+          <strong>{HR}</strong> is where the number goes. Tap the triangle for a
+          preview. If you hear 145 there, that’s the sample number. You can take
+          the strap off for that part.
+        </p>
+        <p>
+          <a
+            class="play"
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dtalking-heart-rate-monitor"
+            >Get Audio HR on Google Play</a
+          >
+        </p>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/zone-2-alarm/"
+              >Zone 2 Alarm on Android Without a Watch</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/running-by-heart-rate-zone/"
+              >Run by Heart Rate Without Looking at a Screen</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>

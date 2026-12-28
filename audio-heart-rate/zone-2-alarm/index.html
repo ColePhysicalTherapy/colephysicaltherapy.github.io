@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zone 2 Alarm on Android Without a Watch</title>
+    <meta
+      name="description"
+      content="Set a Zone 2 alarm in Audio HR. Pick the upper and lower limits, hear the default alerts and see why the first few seconds can be quiet."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/zone-2-alarm/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Zone 2 Alarm on Android Without a Watch"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/zone-2-alarm/"
+    />
+    <meta
+      property="og:description"
+      content="Set a Zone 2 alarm in Audio HR. Pick the upper and lower limits, hear the default alerts and see why the first few seconds can be quiet."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        overflow-wrap: normal;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>Zone 2 Alarm on Android Without a Watch</h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          To get a Zone 2 alarm on Android, connect a Bluetooth chest strap to
+          Audio Heart Rate and pick the Zone 2 preset in Pacer. Turn on
+          Out-of-zone Alerts and you’ll hear when the reading goes above or
+          below your range, even with the screen off.
+        </p>
+        <p>
+          I make this app. You can use Pacer free with ads. You don’t need a
+          watch.
+          <a
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dzone-2-alarm"
+            >Audio HR on Google Play</a
+          >
+        </p>
+        <h2>What numbers does Zone 2 actually put in the boxes?</h2>
+        <p>
+          In Audio HR, the Zone 2 preset uses 60 to 70 percent of the maximum
+          heart rate in your profile. That’s how I’ve defined this particular
+          preset. If you already have the two numbers you want, you can type
+          them in directly.
+        </p>
+        <p>
+          Here’s an example with a maximum of 180 beats per minute (BPM). Sixty
+          percent of 180 is 108. Seventy percent is 126. So that gives me a
+          bottom of 108 and a top of 126. What about 126 exactly?
+        </p>
+        <p>Still in.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Reading</th>
+              <th scope="col">Where it falls</th>
+              <th scope="col">Default alert</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>107</td>
+              <td>Below</td>
+              <td>“107. Push harder.”</td>
+            </tr>
+            <tr>
+              <td>108</td>
+              <td>Lower edge</td>
+              <td>In range</td>
+            </tr>
+            <tr>
+              <td>126</td>
+              <td>Upper edge</td>
+              <td>In range</td>
+            </tr>
+            <tr>
+              <td>127</td>
+              <td>Above</td>
+              <td>“127. Slow down.”</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Those middle two rows matter. There’s no extra warning at the edge. If
+          I’ve been above the range long enough to hear an alert and I come back
+          down to 126, the default voice says “On target. 126.” I don’t have to
+          get all the way back to the middle.
+        </p>
+        <h2>Set it up on your phone</h2>
+        <ol>
+          <li>
+            Tap the gear in Audio HR to open <strong>Global Settings</strong>.
+            Look under <strong>Profile</strong> for <strong>Max HR</strong>. If
+            you leave it at zero, the app uses an estimate. You can enter your
+            own value here. Go back and save any changes.
+          </li>
+          <li>
+            Tap <strong>Pacer</strong>, then tap the preset button below the
+            three modes. Pick <strong>Zone 2 - Aerobic Base</strong>.
+          </li>
+          <li>
+            Tap the pencil beside the preset. Look at
+            <strong>Min HR</strong> and <strong>Max HR</strong>. Check the
+            actual BPM values. Here, Max HR means the top of this one range.
+            That’s the 126 in my example.
+          </li>
+          <li>
+            Turn on <strong>Out-of-zone Alerts</strong>. Pick how often to
+            repeat the warning under <strong>Alert every</strong>. Leave
+            <strong>HR Announcements</strong> off if you only want alerts.
+          </li>
+          <li>
+            If you’ve changed the preset, tap <strong>Save Preset</strong> and
+            give your version a name. Go back to the main screen.
+          </li>
+        </ol>
+        <p>
+          Put on the strap and tap <strong>Connect</strong>. Allow the Bluetooth
+          scan. When you see <strong>HR streaming</strong> and the big BPM
+          number, tap <strong>Start</strong>.
+        </p>
+        <h2>Can I just have the upper alarm?</h2>
+        <p>
+          Yes. Leave Max HR on and turn Min HR off. With the same 126 ceiling, a
+          reading of 107 now counts as in range. That takes “Push harder.” out
+          of this setup.
+        </p>
+        <p>
+          You can do the reverse, too. Turn off Max HR and leave Min HR on if
+          the only thing you want to hear about is going under a number. I’d
+          give those two presets different names. “Over 126” and “Under 108”
+          tell me which alarm I’m getting before I hit Start.
+        </p>
+        <h2>Why did I see 127 and hear nothing?</h2>
+        <p>
+          Check the warm-up first. Pacer waits through it. Then look at
+          <strong>Interval switch grace period</strong> under the pencil. It
+          gives you a stretch without alerts at the start, after the warm-up and
+          after a reconnect. The default is 13 seconds.
+        </p>
+        <p>
+          Now look at <strong>Alert every</strong>. Say I leave that at 30
+          seconds and the strap keeps sending 127. I can get the first warning
+          and then a reminder 30 seconds later. I don’t need to hear “127. Slow
+          down.” every time the strap sends the same number.
+        </p>
+        <p>
+          If you want a number read out regularly even while you’re in range,
+          turn on <strong>HR Announcements</strong> and set
+          <strong>Announce every</strong>. You can run both switches at once.
+        </p>
+        <h2>Use the arrows to check what’s going on</h2>
+        <p>
+          After the grace period, look beside the number. On the dark screen,
+          above my range I get an orange number and a blinking arrow pointing
+          left. Below it, I get red and an arrow pointing right. In range, it
+          goes green and the arrow goes away.
+        </p>
+        <p>
+          If the number goes away too, check strap contact and power. The strap
+          needs to broadcast the standard Bluetooth Low Energy Heart Rate
+          Service. Audio HR tries to reconnect during a workout if the signal
+          drops. Wait for a reading again. Silence by itself tells you very
+          little about which zone you’re in.
+        </p>
+        <p>
+          If you can see the arrow but can’t hear the alert over music, try one
+          round with the music paused. The gear opens
+          <strong>Master Volume</strong> for the app’s voice and beeps. Check
+          your phone’s media volume and try again with the same headphones and
+          music. Listen for the number on the way out and “On target.” on the
+          way back.
+        </p>
+        <p>
+          <a
+            class="play"
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dzone-2-alarm"
+            >Get Audio HR on Google Play</a
+          >
+        </p>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/running-by-heart-rate-zone/"
+              >Run by Heart Rate Without Looking at a Screen</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/talking-heart-rate-monitor/"
+              >Talking Heart Rate Monitor: Phone Plus Chest Strap</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>

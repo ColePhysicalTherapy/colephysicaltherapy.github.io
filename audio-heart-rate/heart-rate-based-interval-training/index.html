@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Heart Rate Based Intervals: End Rest at a Number | Heart Rate Based
+      Interval Training
+    </title>
+    <meta
+      name="description"
+      content="Set a rest interval to end at 120 BPM or below in Audio HR. See what happens at 121, when the strap drops out and when a timeout ends the wait."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/heart-rate-based-interval-training/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Heart Rate Based Intervals: End Rest at a Number"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/heart-rate-based-interval-training/"
+    />
+    <meta
+      property="og:description"
+      content="Set a rest interval to end at 120 BPM or below in Audio HR. See what happens at 121, when the strap drops out and when a timeout ends the wait."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+      .topic {
+        display: block;
+        font:
+          700 var(--small)/1.4 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--accent);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>
+          <span class="topic">Heart Rate Based Interval Training</span> Heart
+          Rate Based Intervals: End Rest at a Number
+        </h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          You can end a rest interval as soon as your chest strap sends a heart
+          rate at or below a number you pick. In Audio Heart Rate on Android,
+          choose Complex, make the rest a Reach interval and set the direction
+          to Below.
+        </p>
+        <p>
+          I make this app. You can build the workout for free. To start Complex,
+          watch an ad or use Premium.
+          <a
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dheart-rate-based-interval-training"
+            >Audio HR on Google Play</a
+          >
+        </p>
+        <h2>What happens at 121?</h2>
+        <p>
+          Say I set up 40 seconds of work, a rest and another 40 seconds of
+          work. I put 120 beats per minute (BPM) in the box for the rest. I
+          leave the timeout at zero.
+        </p>
+        <p>
+          The first 40 seconds go by. The strap sends 123, then 121. I’m still
+          resting. It sends 120. I hear “Target reached. Moving on.” and the
+          plan goes to the next step.
+        </p>
+        <p>
+          What if it goes straight from 121 to 119? That works too. The button
+          in the editor says <strong>≤ Below</strong>. The little line under
+          that symbol does quite a bit of work.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Reading during rest</th>
+              <th scope="col">Result with a 120 BPM target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>121</td>
+              <td>Keep waiting</td>
+            </tr>
+            <tr>
+              <td>120</td>
+              <td>Target reached</td>
+            </tr>
+            <tr>
+              <td>119</td>
+              <td>Target reached</td>
+            </tr>
+            <tr>
+              <td>No reading</td>
+              <td>No match</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          I’m using 120 to show you which side of the line counts. Put your own
+          number in that box.
+        </p>
+        <h2>Build those three steps</h2>
+        <p>
+          Put on a Bluetooth chest strap that broadcasts the standard Heart Rate
+          Service. Open Audio HR, tap <strong>Connect</strong> and allow the
+          scan. Look for <strong>HR streaming</strong> and a number. You’ll want
+          that number before you start a workout that waits for one.
+        </p>
+        <ol>
+          <li>
+            Tap <strong>Complex</strong> and the pencil next to the preset
+            button. In <strong>Mode Settings</strong>, tap
+            <strong>Configure Intervals</strong>.
+          </li>
+          <li>
+            Start with an empty list for this example. Tap
+            <strong>+ Interval</strong> to add a card. Tap the card to edit it.
+            Give it a name, pick <strong>Timed</strong> for the type and
+            <strong>Work</strong> for the phase. Set the duration to 40 seconds.
+            Tap <strong>OK</strong>.
+          </li>
+          <li>
+            Add the next interval. Call it Rest. Choose
+            <strong>Reach</strong> for the type and <strong>Rest</strong> for
+            the phase. Pick <strong>≤ Below</strong> and put 120 in
+            <strong>Target HR</strong>.
+          </li>
+          <li>
+            Check both parts of <strong>Timeout</strong>. Set minutes and
+            seconds to zero for this version. Tap <strong>OK</strong>.
+          </li>
+          <li>
+            Add one more Timed work interval for 40 seconds. Check the order. If
+            the rest ended up at the bottom, hold its drag handle and move it
+            between the two work cards.
+          </li>
+          <li>
+            Go back and save the changes. In Mode Settings, tap
+            <strong>Save Preset</strong> and give this workout a name. Return to
+            the main screen and tap <strong>Start</strong>.
+          </li>
+        </ol>
+        <p>
+          Why bother with the third card? So you can hear the app go right into
+          the next work interval. If the rest is the last card, you’re at the
+          end of the whole workout.
+        </p>
+        <h2>The word Rest won’t do it</h2>
+        <p>
+          You could name the card “Wait till 120” and still have it end at
+          exactly 20 seconds every single time. Check
+          <strong>Interval Type</strong>.
+        </p>
+        <p>
+          Timed follows the duration. A heart rate target on a Timed card can
+          give you alerts while that clock runs. Reach uses a reading to decide
+          when the step is over. The Work and Rest buttons tell the app which
+          group the interval belongs to when it figures your averages.
+        </p>
+        <h2>How long are you willing to wait?</h2>
+        <p>
+          Try changing the timeout on the Reach card to one minute. Now there
+          are two ways out. Get a reading of 120 or less and you can hear
+          “Target reached. Moving on.” Run out of time first and the default
+          line is “Time’s up. Moving on.”
+        </p>
+        <p>
+          That difference is worth hearing. Both can put you into the next 40
+          seconds. Only one says you got the number.
+        </p>
+        <p>
+          A lost signal is a good reason to think about that setting. Check the
+          strap’s contact if readings disappear. Audio HR tries to reconnect
+          during a workout. A missing reading doesn’t count as zero BPM and
+          finish the rest for you. A timeout can still run out. With no timeout
+          you could be waiting quite a while.
+        </p>
+        <h2>What if one reading is too few?</h2>
+        <p>
+          In the same editor, pick <strong>Stay</strong> if you want a whole
+          stretch in range. Set <strong>Zone Duration</strong> to 30 seconds,
+          for example. Drop out of range after ten seconds and the count starts
+          over. Part of the default message is “Time reset.”
+        </p>
+        <p>
+          Pick <strong>Accum</strong> for that same 30 seconds and you keep the
+          ten. You’ve got 20 left. That’s a different workout with one button
+          changed.
+        </p>
+        <h2>Before you put the phone away</h2>
+        <p>
+          If you listen to music, try a short sequence with it playing. Listen
+          for the words between steps. The gear opens Global Settings, where
+          <strong>Master Volume</strong> changes the level of the cues. Try it
+          with the song paused too if the words are hard to hear.
+        </p>
+        <p>
+          If <strong>Watch Ad</strong> comes up, earning the reward covers 30
+          minutes or the rest of the workout, whichever lasts longer. You can
+          start the edited version inside those 30 minutes. If you need a new
+          reward and an ad won’t load, the start can be blocked.
+        </p>
+        <p>
+          <a
+            class="play"
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dheart-rate-based-interval-training"
+            >Get Audio HR on Google Play</a
+          >
+        </p>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/norwegian-4x4-timer-app/"
+              >Norwegian 4x4 Timer That Reads Your Strap (Android)</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/zone-2-alarm/"
+              >Zone 2 Alarm on Android Without a Watch</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>

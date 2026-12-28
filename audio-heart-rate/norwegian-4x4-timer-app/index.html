@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Norwegian 4x4 Timer That Reads Your Strap (Android) | Norwegian 4x4 Timer
+      App
+    </title>
+    <meta
+      name="description"
+      content="Find the Norwegian 4×4 preset in Audio HR. Check all four work and rest times, set spoken heart rate cues and run the clock with or without a strap."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/norwegian-4x4-timer-app/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Norwegian 4x4 Timer That Reads Your Strap (Android)"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/norwegian-4x4-timer-app/"
+    />
+    <meta
+      property="og:description"
+      content="Find the Norwegian 4×4 preset in Audio HR. Check all four work and rest times, set spoken heart rate cues and run the clock with or without a strap."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+      .topic {
+        display: block;
+        font:
+          700 var(--small)/1.4 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--accent);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>
+          <span class="topic">Norwegian 4x4 Timer App</span> Norwegian 4x4 Timer
+          That Reads Your Strap (Android)
+        </h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          Open Audio Heart Rate on Android, tap Simple and pick Norwegian 4×4
+          from the preset list. You get four minutes of work and three minutes
+          of rest four times, and a Bluetooth chest strap lets you hear your
+          heart rate while the clock runs.
+        </p>
+        <p>
+          I make this app. The Norwegian 4×4 timer is in Simple, which is free
+          with ads. You can use the timer with or without the strap.
+          <a
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dnorwegian-4x4-timer-app"
+            >Audio HR on Google Play</a
+          >
+        </p>
+        <h2>Where did the extra three minutes come from?</h2>
+        <p>
+          Four times four is 16. That’s how much work is in the preset. There
+          are three gaps between those four work intervals, so you might expect
+          another nine minutes and a total of 25.
+        </p>
+        <p>
+          At 25 minutes you’re done with the work. The app still has one more
+          rest to go.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Round</th>
+              <th scope="col">Work</th>
+              <th scope="col">Rest</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>0:00 to 4:00</td>
+              <td>4:00 to 7:00</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>7:00 to 11:00</td>
+              <td>11:00 to 14:00</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>14:00 to 18:00</td>
+              <td>18:00 to 21:00</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>21:00 to 25:00</td>
+              <td>25:00 to 28:00</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          I’m counting from the start of the first work interval. If you add a
+          warm-up, start counting at the end of it. Simple counts a full round
+          when the rest ends. So if you tap Stop at the end of the fourth work
+          interval, you can have all 16 minutes of work and still see just three
+          completed rounds.
+        </p>
+        <h2>Check the preset before you hit Start</h2>
+        <ol>
+          <li>
+            Tap <strong>Simple</strong>. Tap the wide button below the modes. It
+            might have the name of your last preset on it.
+          </li>
+          <li>
+            Pick <strong>Norwegian 4×4</strong>. Tap the pencil beside the
+            button to open <strong>Mode Settings</strong>.
+          </li>
+          <li>
+            Check <strong>Work interval</strong> for four minutes and
+            <strong>Rest interval</strong> for three. Look for
+            <strong>Limit rounds</strong>. It should be on and set to four. Turn
+            it off and the timer can keep going past four rounds.
+          </li>
+          <li>
+            Look at <strong>Work Min HR</strong> and
+            <strong>Work Max HR</strong>, then <strong>Rest Min HR</strong> and
+            <strong>Rest Max HR</strong>. Those are the two ranges the app can
+            compare your readings with.
+          </li>
+          <li>
+            Turn on <strong>HR Announcements</strong> if you want the number
+            read out. Try <strong>Announce every</strong> at 30 seconds. Turn on
+            <strong>Out-of-zone Alerts</strong> if you want the voice to tell
+            you when you’re outside the current range.
+          </li>
+        </ol>
+        <p>
+          If you want to keep your changes, tap <strong>Save Preset</strong> and
+          pick a different name. The original stays in the list. Go back to the
+          main screen.
+        </p>
+        <p>
+          The preset uses 90 to 95 percent of your profile’s maximum heart rate
+          for its work targets. You can see the actual numbers in beats per
+          minute (BPM) in those two work fields. You can change them too. The
+          app uses an estimate if you haven’t entered your own maximum. I’d look
+          at those numbers before deciding whether to turn on alerts.
+        </p>
+        <h2>Listen for the round</h2>
+        <p>
+          Put on the chest strap. Tap <strong>Connect</strong>, allow the
+          Bluetooth scan and wait for <strong>HR streaming</strong> and a
+          number. Tap <strong>Start</strong>. With the interval names on, you
+          can hear “Work 1” and then “Rest 1” as the first two phases start.
+        </p>
+        <p>
+          Listen to the pitch of the countdown beeps when you switch. The
+          default tones go down going into rest and up going into work. So on
+          the way into round two, you can hear which way you’re headed before
+          you hear “Work 2.”
+        </p>
+        <p>
+          You might also hear your number followed by “Push harder.” or “Slow
+          down.” Those are range alerts. If you hear one with ten seconds left
+          in a work interval, you still have ten seconds of work left. Hitting a
+          number won’t cut the four minutes short.
+        </p>
+        <h2>What if the strap cuts out?</h2>
+        <p>
+          The clock still has a job. It can switch from work to rest even if
+          there’s no reading to announce. Audio HR tries to reconnect during the
+          workout. Check the contact against your skin and the strap’s power.
+          For a connection you need a strap that broadcasts the standard
+          Bluetooth Low Energy Heart Rate Service.
+        </p>
+        <p>
+          Give the alerts a few seconds after the connection comes back. The
+          <strong>Interval switch grace period</strong> also holds them at the
+          start of a phase. The default is 13 seconds. You can have the beeps,
+          hear the new phase and still have a little quiet before the first
+          range alert.
+        </p>
+        <h2>Try a short version with your music</h2>
+        <p>
+          I’d save a second preset with ten seconds of work, ten of rest and two
+          rounds. That gives you both directions of the countdown in 40 seconds.
+          Put on the music you plan to use. Listen for the change from Rest 1 to
+          Work 2.
+        </p>
+        <p>
+          If you lose the beeps in the music, check
+          <strong>Master Volume</strong> under the gear. Try again with the
+          music paused. You can even leave the strap off for this check. Tap
+          Start and choose <strong>Yes</strong> if the app asks about starting
+          without a monitor.
+        </p>
+        <p>
+          Then pick Norwegian 4×4 again. Check that first work time. Four
+          minutes. Ten seconds would be a very short four minutes.
+        </p>
+        <p>
+          <a
+            class="play"
+            href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dnorwegian-4x4-timer-app"
+            >Get Audio HR on Google Play</a
+          >
+        </p>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/heart-rate-based-interval-training/"
+              >Heart Rate Based Intervals: End Rest at a Number</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/treadmill-heart-rate-sensor/"
+              >Chest Strap Heart Rate on Any Treadmill</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>
