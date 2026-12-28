@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heart Rate Zone Training Apps for Android, Compared</title>
+    <meta
+      name="description"
+      content="Compare ZoneLock, Heart Alert, ASICS Runkeeper, ZoneTrainer, Pulse Guide Coach and Audio HR for Android by alerts, interval targets and what stays free."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/heart-rate-zone-training-app-android/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Heart Rate Zone Training Apps for Android, Compared"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/heart-rate-zone-training-app-android/"
+    />
+    <meta
+      property="og:description"
+      content="Compare ZoneLock, Heart Alert, ASICS Runkeeper, ZoneTrainer, Pulse Guide Coach and Audio HR for Android by alerts, interval targets and what stays free."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/push-harder.webp"
+    />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="1142" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR in Pacer with a reading of 127 BPM in red and HR streaming at the bottom"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        overflow-wrap: break-word;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+      figure {
+        display: flex;
+        align-items: center;
+        gap: var(--space);
+        margin: 1.5rem 0;
+      }
+      figure a {
+        flex: 0 0 min(38%, 10rem);
+      }
+      figcaption {
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>Heart Rate Zone Training Apps for Android, Compared</h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          ZoneLock and Heart Alert both give you heart rate zone alerts on
+          Android. Pick ZoneLock if you also use an iPhone, or Heart Alert if
+          you want to set how long the alarm waits.
+        </p>
+        <p>
+          I make one of these apps. Mine’s last in the table. What this page
+          says about the others comes from each app's own Google Play page and
+          website as they were on December 28, 2026. I haven't trained with all
+          of them.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Android app</th>
+              <th scope="col">What you get</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.vishesh.zonelock"
+                  >ZoneLock</a
+                >
+              </td>
+              <td>
+                Zone training on Android and iPhone. Full history costs extra.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?hl=en_US&amp;id=com.nikashitsa.polar_alert_android"
+                  >Heart Alert</a
+                >
+              </td>
+              <td>A delay you set. Five free sessions.</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?hl=en_us&amp;id=com.fitnesskeeper.runkeeper.pro"
+                  >ASICS Runkeeper</a
+                >
+              </td>
+              <td>
+                A GPS map and readings by distance. Personalized plans cost
+                extra.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?hl=en-US&amp;id=be.home.zonetrainer"
+                  >ZoneTrainer</a
+                >
+              </td>
+              <td>Spoken zone changes with no ads.</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?id=de.jkoehler.pulsapp"
+                  >Pulse Guide Coach</a
+                >
+              </td>
+              <td>A rest countdown. Seven days free.</td>
+            </tr>
+            <tr>
+              <td><a href="/audio-heart-rate/">Audio HR</a></td>
+              <td>
+                Spoken cues, a zone per interval and free history. No
+                subscription.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>ZoneLock keeps full history in Pro</h2>
+        <p>
+          <a href="https://zonelock.app/">ZoneLock</a> gives you voice cues and
+          vibration. It filters out brief changes with an eight-second delay. It
+          lists the Polar H9 and H10 and the Wahoo TICKR. Tracking continues
+          with the screen locked.
+        </p>
+        <p>
+          Zone training is free. If you want your full history to compare runs,
+          Pro gives you two ways to pay. You can subscribe by the year or buy it
+          once for life.
+        </p>
+        <h2>Heart Alert gives you five free sessions</h2>
+        <p>
+          Say I’m one beat over my limit, then right back in. In
+          <a href="https://github.com/nikashitsa/heart-alert-android"
+            >Heart Alert</a
+          >
+          you can set how long you have to be out of range before the alarm
+          sounds. You can add vibration too. It works with the Polar H9 and H10.
+        </p>
+        <p>
+          There are no ads or subscriptions. If I track a run every weekday,
+          I’ve used all five free sessions by Friday. Unlimited tracking takes
+          one purchase.
+        </p>
+        <h2>ASICS Runkeeper reports at the mile</h2>
+        <p>
+          For a
+          <a
+            href="https://help.runkeeper.com/en/hc/what-is-runkeeper-and-how-to-get-started"
+            >GPS map</a
+          >, I’d pick ASICS Runkeeper. On Android it
+          <a
+            href="https://help.runkeeper.com/en/hc/supported-heart-rate-monitors"
+            >supports standalone Polar monitors</a
+          >
+          with Bluetooth Low Energy. Check your phone too. In
+          <a href="https://help.runkeeper.com/en/hc/the-audio-stat-guide"
+            >Audio Stats</a
+          >, choose pace, heart rate or zone by time or distance.
+        </p>
+        <p>
+          Say you pick distance. You hear 139 at the mile. You could have hit
+          141 and come back down between those updates.
+        </p>
+        <p>
+          Runkeeper is
+          <a href="https://help.runkeeper.com/en/hc/understanding-permissions"
+            >free with an optional Go subscription</a
+          >
+          for personalized plans. Play lists ads.
+        </p>
+        <h2>ZoneTrainer calls out zone changes</h2>
+        <p>
+          <a href="https://zonetrainer.app/">ZoneTrainer</a> lowers your music
+          to tell you when you leave your zone and when you get back in. It
+          names the Polar H9 and H10, works with the screen off and is free
+          without ads or a subscription.
+        </p>
+        <p>
+          Say I hear I’m back in Zone 2. If I’m trying to hold it for a minute,
+          I also want to hear how much of that minute I have left.
+        </p>
+        <h2>Pulse Guide Coach gives you a week</h2>
+        <p>
+          <a href="https://imkerbuch.app/pulse-guide/support.html"
+            >Pulse Guide Coach</a
+          >
+          can put your heart rate over a workout video. It announces exercises
+          and counts down your rest in English or German. It takes a strap with
+          the standard Bluetooth Heart Rate profile.
+        </p>
+        <p>
+          You get seven days with all the features. On day eight you need a
+          one-time purchase to keep using it. No ads or subscription.
+        </p>
+        <section aria-labelledby="audio-hr">
+          <h2 id="audio-hr">Audio HR fills in what the others leave out</h2>
+          <p>
+            So far that’s full history if you pay, five free runs, one free week
+            and a number at the mile. And I still want to know what to do when
+            I’m out of range and how long I have left when I’m in it.
+          </p>
+          <p>
+            Audio HR takes care of all that. There’s no subscription. There’s no
+            watch to wear and no screen to look at. I can track the sixth run,
+            open the first one in <strong>History</strong> and export both. I
+            can still do that next month.
+          </p>
+          <p>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dheart-rate-zone-training-app-android"
+              >Audio HR</a
+            >
+            is Android only. You need a Bluetooth chest strap for these
+            readings.
+          </p>
+          <h3>Hear 141 with the screen off</h3>
+          <p>
+            With my phone in my pocket and my headphones on, I can hear the
+            number and what to do. I don’t need a watch on my wrist.
+          </p>
+          <p>
+            Say I pick <strong>Pacer</strong> and set 130 to 140 beats per
+            minute (BPM). I turn on <strong>Out-of-zone Alerts</strong>. After
+            the warm-up and grace period I can hear “141. Slow down.” Back in
+            range I hear “On target. 139.”
+          </p>
+          <figure>
+            <a href="/audio-heart-rate/assets/push-harder.webp"
+              ><img
+                src="/audio-heart-rate/assets/push-harder.webp"
+                width="600"
+                height="1142"
+                alt="Audio HR in Pacer with a reading of 127 BPM in red and HR streaming at the bottom"
+            /></a>
+            <figcaption>
+              Here’s the other end of that range. The red 127 is below 130. With
+              the default alert I’d hear “127. Push harder.”
+            </figcaption>
+          </figure>
+          <p>
+            To hear readings in between, turn on
+            <strong>HR Announcements</strong>. I can have the app say my number
+            every 15 seconds even if I spend the whole run in range.
+          </p>
+          <h3>Give each interval its own zone</h3>
+          <p>
+            Enter your maximum heart rate or let Audio HR estimate it from your
+            age. At 40, the Tanaka estimate gives you 180. Pick the Zone 2
+            preset in Pacer and the app works out 60% to 70% of that maximum, or
+            108 to 126 BPM. You can enter your own limits as percentages too.
+          </p>
+          <p>
+            In <strong>Simple</strong> I can give work one range and rest
+            another. In <strong>Complex</strong> I can give each interval its
+            own range and decide what ends it.
+          </p>
+          <h3>Keep those 45 seconds or start over</h3>
+          <p>
+            I want a minute between 130 and 140. I get 45 seconds, then hit 141.
+            With <strong>Stay</strong>, I need a fresh minute when I get back.
+            With <strong>Accum</strong>, I have 15 seconds left. Turn on
+            <strong>Zone Progress Cadence</strong> to hear how much longer you
+            need.
+          </p>
+          <p>
+            Set <strong>Zone Edge Approach Warning</strong> to two BPM. Coming
+            down from 145 toward 140, I can hear a warning at 142.
+          </p>
+          <p>
+            Trying to stay below 150 for five minutes? With
+            <strong>Avoid</strong>, hitting 150 fails the interval. With
+            <strong>Stay Out</strong>, I could set it to fail at ten straight
+            seconds there. With <strong>Grind Down</strong>, two visits of five
+            seconds each use up those ten seconds.
+          </p>
+          <h3>End the rest at 120</h3>
+          <p>
+            For “Rest until I’m back at 120 or lower, then go again,” I’d pick
+            <strong>Reach</strong> for the rest in Complex. Set
+            <strong>≤ Below</strong>, enter 120 and set the timeout to zero. At
+            121 I’m still resting. At 120 I get the cue to change.
+          </p>
+          <h3>Keep the graph and readings free</h3>
+          <p>
+            Pacer, Simple and Complex are free with ads. To start Complex, watch
+            an ad when prompted. Premium is a one-time purchase that removes the
+            ads.
+          </p>
+          <p>
+            Afterward I can tap the graph in History and drag along the line to
+            find that 120. Sharing the graph as a PNG or the readings as a CSV
+            is free.
+          </p>
+          <p>
+            <a
+              class="play"
+              href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dheart-rate-zone-training-app-android"
+              >Get Audio HR on Google Play</a
+            >
+          </p>
+        </section>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/running-by-heart-rate-zone/"
+              >Run by Heart Rate Without Looking at a Screen</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/chest-strap-app-no-subscription/"
+              >Chest Strap Apps for Android With No Subscription</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>

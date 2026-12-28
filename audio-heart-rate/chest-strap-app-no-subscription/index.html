@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chest Strap Apps for Android With No Subscription</title>
+    <meta
+      name="description"
+      content="Compare six Android chest strap apps without subscriptions. See what lasts five sessions, what lasts a week and which workouts and exports stay free."
+    />
+    <meta name="author" content="Cole, who makes the app" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/chest-strap-app-no-subscription/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Chest Strap Apps for Android With No Subscription"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Audio Heart Rate: HR Intervals" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/chest-strap-app-no-subscription/"
+    />
+    <meta
+      property="og:description"
+      content="Compare six Android chest strap apps without subscriptions. See what lasts five sessions, what lasts a week and which workouts and exports stay free."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/history.webp"
+    />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="1066" />
+    <meta
+      property="og:image:alt"
+      content="An example saved workout and the Export All button in Audio HR History"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 var(--space) 3rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.64 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+        padding: 1.2rem 0;
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 3.65rem);
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.85em 0;
+      }
+      li {
+        margin: 0.55em 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .meta,
+      figcaption {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .intro {
+        font: 1.32rem/1.48 var(--serif);
+      }
+      .play {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.78rem 1.2rem;
+        border-radius: 0.65rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 700;
+      }
+      .brand img {
+        border-radius: 0.65rem;
+      }
+      body {
+        max-width: 51rem;
+      }
+      h1 {
+        margin-top: var(--space);
+      }
+      .intro {
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        margin: 1.4rem 0;
+        border-collapse: collapse;
+        overflow-wrap: break-word;
+        background: var(--panel);
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0.6em 0.7em;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+      }
+      figure {
+        display: flex;
+        align-items: center;
+        gap: var(--space);
+        margin: 1.5rem 0;
+      }
+      figure a {
+        flex: 0 0 min(38%, 10rem);
+      }
+      figcaption {
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/audio-heart-rate/"
+        ><img
+          src="/audio-heart-rate/assets/icon.png"
+          width="44"
+          height="44"
+          alt="Audio HR heart and stopwatch"
+        />Audio Heart Rate: HR Intervals</a
+      >
+    </header>
+    <main>
+      <article>
+        <h1>Chest Strap Apps for Android With No Subscription</h1>
+        <p class="meta">
+          Cole, who makes the app &nbsp;·&nbsp;
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </p>
+        <p class="intro">
+          Heart Alert and Pulse Guide Coach both work with a chest strap on
+          Android without a subscription. Heart Alert gives you five free
+          sessions. Pulse Guide Coach gives you seven days.
+        </p>
+        <p>
+          I make one of these apps. Mine’s last in the table. What this page
+          says about the others comes from each app's own Google Play page and
+          website as they were on December 28, 2026. I haven't trained with all
+          of them.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Android app</th>
+              <th scope="col">How much is free?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?hl=en_US&amp;id=com.nikashitsa.polar_alert_android"
+                  >Heart Alert</a
+                >
+              </td>
+              <td>Five sessions, then one purchase</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?id=de.jkoehler.pulsapp"
+                  >Pulse Guide Coach</a
+                >
+              </td>
+              <td>Seven days, then one purchase</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?hl=en&amp;id=com.mattimononen.ecglogger"
+                  >ECG Logger for Polar H10</a
+                >
+              </td>
+              <td>Live ECG with an H10. Recording costs extra.</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?hl=en-US&amp;id=be.home.zonetrainer"
+                  >ZoneTrainer</a
+                >
+              </td>
+              <td>Spoken zone alerts without ads</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.lunacode.Cardiomon"
+                  >CardioMon</a
+                >
+              </td>
+              <td>Live readings and 30 days of history</td>
+            </tr>
+            <tr>
+              <td><a href="/audio-heart-rate/">Audio HR</a></td>
+              <td>All three modes with ads, saved runs and exports</td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>Heart Alert counts sessions</h2>
+        <p>
+          <a href="https://github.com/nikashitsa/heart-alert-android"
+            >Heart Alert</a
+          >
+          can sound an alarm or vibrate when you go outside your limits. You can
+          set how long you have to be out before it goes off. The app lists the
+          Polar H10, H9 and H7.
+        </p>
+        <p>
+          Say you run every Saturday. Those five free tracking sessions could
+          take you through five weekends. If you run five days a week, you could
+          finish them by Friday. After that, pay once for unlimited tracking.
+          There are no ads.
+        </p>
+        <h2>Pulse Guide Coach counts days</h2>
+        <p>
+          <a href="https://imkerbuch.app/pulse-guide/support.html"
+            >Pulse Guide Coach</a
+          >
+          can put your number over a workout video. You can hear the next
+          exercise and a countdown for your rest in English or German. It uses
+          the standard Bluetooth Heart Rate profile.
+        </p>
+        <p>
+          All the features are free for seven days. If you run every other
+          Saturday, the trial is over before your second run. The app locks
+          until you buy it once. There are no ads.
+        </p>
+        <h2>ECG Logger for Polar H10 charges for recording</h2>
+        <p>
+          For a live electrocardiogram (ECG), I’d pick
+          <a href="https://www.ecglogger.com/">ECG Logger for Polar H10</a>. It
+          shows the electrical trace, heart rate and time between beats together
+          for free. You need the H10. It works on iPhone too.
+        </p>
+        <p>
+          Want to look at that trace tomorrow? Recording is a one-time purchase.
+          You can open the CSV recording in a spreadsheet. PDF export is a
+          separate purchase.
+        </p>
+        <h2>ZoneTrainer gives you free voice cues</h2>
+        <p>
+          <a href="https://zonetrainer.app/">ZoneTrainer</a> tells you when you
+          leave your zone and when you come back. You can turn the screen off.
+          It names the Polar H10 and H9 and has no ads.
+        </p>
+        <p>
+          The alert settings include 15, 30 and 60 seconds. Say you want a
+          minute in your zone. After 45 seconds in range and one second over,
+          how much time do you still need?
+        </p>
+        <h2>CardioMon gives you 30 days of history</h2>
+        <p>
+          For heart rate variability (HRV),
+          <a href="https://lunacode-cardiomon.web.app/">CardioMon</a> shows how
+          the gaps between beats vary. It lists the H10, spoken heart rate and
+          high and low alerts. Live readings and exporting one session at a time
+          stay free. There are no ads.
+        </p>
+        <p>
+          Say I want to compare this Saturday’s run with the one six weeks ago.
+          That’s beyond the free 30 days of history. Longer history and
+          exporting several sessions together come with Pro. You get a 14-day
+          trial, then it’s one purchase.
+        </p>
+        <section aria-labelledby="audio-hr">
+          <h2 id="audio-hr">Audio HR has no trial to run out</h2>
+          <p>
+            Five runs. Seven days. Thirty days of history. A live view you pay
+            to record. No subscription, but there’s a point where each of those
+            stops unless you buy it.
+          </p>
+          <p>
+            Audio HR doesn’t have that point. There’s no subscription, no trial
+            and no session count, and you don’t have to watch a screen. You can
+            run five days in a row, take two weeks off and come back to the same
+            workout. Save it as a preset and pick it again when you’re ready.
+          </p>
+          <p>
+            Pacer, Simple and Complex are free with ads. To start Complex, watch
+            an ad when prompted. Premium is a one-time purchase that removes the
+            ads.
+          </p>
+          <p>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dchest-strap-app-no-subscription"
+              >Audio HR</a
+            >
+            is Android only. You need a Bluetooth chest strap for these
+            readings.
+          </p>
+          <h3>Hear the number with the screen off</h3>
+          <p>
+            I can leave my watch at home and my phone in my pocket. Say I set
+            <strong>Pacer</strong> to 130 to 140 beats per minute (BPM) and turn
+            on alerts. In my headphones I can hear “141. Slow down.” When I get
+            back in range I can hear “On target. 139.”
+          </p>
+          <h3>Give the next interval a new target</h3>
+          <p>
+            Enter your maximum heart rate or let Audio HR estimate it from your
+            age. If your maximum is 180, the Zone 2 preset in Pacer works out to
+            108 to 126 BPM. You can also put in your own percentages.
+          </p>
+          <p>
+            For a minute of work and a minute of rest, use
+            <strong>Simple</strong> and give each its own range. To change the
+            range or how you finish each interval, pick
+            <strong>Complex</strong>.
+          </p>
+          <p>
+            Say I want to run a minute and rest until I’m back at 120 or lower.
+            I’d put a <strong>Timed</strong> run and a
+            <strong>Reach</strong> rest in a loop. For the rest, choose
+            <strong>≤ Below</strong>, enter 120 and set the timeout to zero.
+          </p>
+          <h3>Do those 45 seconds count?</h3>
+          <p>
+            Say I want one minute in range. I get 45 seconds, then I go over.
+            With <strong>Stay</strong>, I need a whole minute again. With
+            <strong>Accum</strong>, I need 15 seconds more. Turn on
+            <strong>Zone Progress Cadence</strong> to hear how much longer to
+            hold it.
+          </p>
+          <h3>One ad starts a full Complex workout</h3>
+          <p>
+            Pacer and Simple start without a video. In Complex, tap
+            <strong>Watch Ad</strong>. One ad covers 30 minutes or the rest of
+            that workout, whichever lasts longer. If I stop five minutes in to
+            change a setting, I can start again inside the original 30 minutes.
+          </p>
+          <p>
+            If you need a new ad and one won’t load, you may have to wait.
+            Premium also lets you pick a voice and change the words and sounds.
+          </p>
+          <h3>History and exports stay free</h3>
+          <p>
+            Open that run from six Saturdays ago in <strong>History</strong>.
+            Tap the graph and drag along the line to check a reading. Share the
+            graph as a PNG or send the numbers to a spreadsheet as a CSV.
+          </p>
+          <figure>
+            <a href="/audio-heart-rate/assets/history.webp"
+              ><img
+                src="/audio-heart-rate/assets/history.webp"
+                width="600"
+                height="1066"
+                alt="An example saved workout and the Export All button in Audio HR History"
+            /></a>
+            <figcaption>
+              History and exports are free in Audio HR. Export All uses the
+              current filter. Want every workout? Clear the filter first. Here
+              that gets me a grand total of one.
+            </figcaption>
+          </figure>
+          <p>
+            <a
+              class="play"
+              href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dchest-strap-app-no-subscription"
+              >Get Audio HR on Google Play</a
+            >
+          </p>
+        </section>
+      </article>
+      <nav aria-label="Related guides">
+        <h2>More Audio HR guides</h2>
+        <ul>
+          <li>
+            <a href="/audio-heart-rate/best-android-app-for-polar-h10/"
+              >Best Android Apps for Polar H10, by What You Want to Do</a
+            >
+          </li>
+          <li>
+            <a href="/audio-heart-rate/zone-2-alarm/"
+              >Zone 2 Alarm on Android Without a Watch</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <span>Published by Cole Physical Therapy</span
+      ><a href="https://www.colephysicaltherapy.com/hr-intervals-privacy.html"
+        >Privacy policy</a
+      >
+    </footer>
+  </body>
+</html>
