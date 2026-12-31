@@ -145,6 +145,16 @@
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.04em;
       }
+      #connected {
+        display: block;
+        margin-top: 0.65rem;
+        color: var(--accent);
+        font-size: 1.2rem;
+        text-wrap: balance;
+      }
+      #connected[hidden] {
+        display: none;
+      }
       #message {
         max-width: 29rem;
         margin: 0.65rem auto 1.1rem;
@@ -271,7 +281,12 @@
           <span id="label"></span>
           <span id="bpm"></span> BPM
         </div>
-        <p role="status" id="message"></p>
+        <div role="status">
+          <strong id="connected" hidden
+            >Congratulations, your strap connected to your phone!</strong
+          >
+          <p id="message"></p>
+        </div>
         <noscript
           >Turn on JavaScript in Chrome on Android or try the steps
           below.</noscript
@@ -315,6 +330,8 @@
       const serviceId = 0x180d;
       const measurementId = 0x2a37;
       const silenceMs = 15000;
+      // The owner's own strap connects well before its first reading (WEB-35).
+      const firstReadingMs = 120000;
       const messages = Object.freeze({
         ready:
           "Put on your chest strap and turn on Bluetooth. In Chrome on Android, pick your strap from the list to see your heart rate.",
@@ -331,9 +348,10 @@
         connecting: "Connecting to your strap…",
         failed:
           "I couldn’t get a reading. Disconnect your strap from your watch or bike computer and try again.",
-        waiting: "Connected. Waiting for a reading…",
+        waiting:
+          "Now wet the two patches really well, pull the strap snug and give it time. It can take a minute or two to start sending readings.",
         silent:
-          "Your strap connected but didn’t send a reading in 15 seconds. Wet the patches on the strap and try again.",
+          "Your strap connected but didn’t send a reading in 2 minutes. Wet the patches really well, pull the strap snug and try again.",
         contact:
           "The strap lost contact with your skin. Wet the patches and pull the strap snug.",
         zero: "The strap sent 0. Wet the patches and adjust the strap until you see a reading.",
@@ -383,6 +401,7 @@
       const reading = document.querySelector("#reading");
       const label = document.querySelector("#label");
       const number = document.querySelector("#bpm");
+      const connected = document.querySelector("#connected");
       const message = document.querySelector("#message");
       const check = document.querySelector("#check");
       const sample = document.querySelector("#sample");
@@ -396,6 +415,11 @@
         reading.hidden = !bpm;
         label.textContent = preview ? "Sample" : "Live";
         number.textContent = bpm ?? "";
+        if (session && bpm) session.read = true;
+        connected.hidden =
+          !session ||
+          session.read ||
+          !["waiting", "contact", "zero"].includes(kind);
         if (message.textContent !== messages[kind])
           message.textContent = messages[kind];
         check.hidden = !!session || preview || kind === "unsupported";
@@ -410,15 +434,16 @@
         const { session } = state;
         if (!session) return;
         clearTimeout(session.timer);
+        session.awake?.then((lock) => lock?.release());
         session.controller.abort();
         session.device?.gatt?.disconnect();
         show(kind);
         if (!document.hidden) check.focus({ preventScroll: true });
       }
 
-      function watchSilence(session, kind) {
+      function watchSilence(session, kind, wait = silenceMs) {
         clearTimeout(session.timer);
-        session.timer = setTimeout(() => finish(kind), silenceMs);
+        session.timer = setTimeout(() => finish(kind), wait);
       }
 
       async function connect() {
@@ -446,7 +471,11 @@
             return;
           }
           show("waiting", { session });
-          watchSilence(session, "silent");
+          watchSilence(session, "silent", firstReadingMs);
+          // A phone that goes dark hides the page, and that ends the check.
+          session.awake = navigator.wakeLock
+            ?.request("screen")
+            .catch(() => null);
           const service = await server.getPrimaryService(serviceId);
           if (signal.aborted) return;
           const measurement = await service.getCharacteristic(measurementId);
