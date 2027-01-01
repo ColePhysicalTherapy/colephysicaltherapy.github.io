@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Interval timer with voice: Norwegian 4x4, 30/30, Tabata, run/walk
+    </title>
+    <meta
+      name="description"
+      content="A free online interval timer that says each round out loud. Set work, rest, warm-up and cool-down, share it as a link, or rest until your heart rate drops."
+    />
+    <meta name="author" content="Thomas" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/interval-timer-with-voice/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Interval timer with voice: Norwegian 4x4, 30/30, Tabata, run/walk"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cole Physical Therapy" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/interval-timer-with-voice/"
+    />
+    <meta
+      property="og:description"
+      content="A free online interval timer that says each round out loud. Set work, rest, warm-up and cool-down, share it as a link, or rest until your heart rate drops."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Interval timer with voice",
+        "url": "https://www.colephysicaltherapy.com/audio-heart-rate/interval-timer-with-voice/",
+        "description": "A free online interval timer that says each round out loud. Set work, rest, warm-up and cool-down, share it as a link, or rest until your heart rate drops.",
+        "author": { "@type": "Person", "name": "Thomas" },
+        "applicationCategory": "HealthApplication",
+        "browserRequirements": "JavaScript. Web Bluetooth for the heart rate strap",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-US"
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 50rem;
+        padding: var(--space) var(--space) 2rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 7vw, 3.45rem);
+        text-align: center;
+        margin: 0.2em 0 0.55em;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.15em 0 0.5em;
+      }
+      section {
+        padding: 1.2rem 0.9rem;
+        text-align: center;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        text-wrap: pretty;
+      }
+      section p {
+        margin: 0.8rem auto;
+        max-width: 32rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+      }
+      button {
+        min-width: 0;
+        min-height: 3rem;
+        padding: 0.65rem clamp(0.65rem, 2.6vw, 1.35rem);
+        font: inherit;
+        font-weight: 700;
+        font-size: 1rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--accent);
+        background: var(--panel);
+        color: var(--accent);
+        cursor: pointer;
+      }
+      button:hover {
+        text-decoration: underline;
+      }
+      .main,
+      [aria-pressed="true"] {
+        color: var(--bg);
+        background: var(--accent);
+      }
+      #start {
+        min-width: 11rem;
+        font-size: 1.2rem;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem clamp(0.6rem, 3vw, 1.4rem);
+        margin: 1.1rem 0;
+        text-align: left;
+      }
+      .fields > span {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      input,
+      select {
+        min-height: 2.75rem;
+        font: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--muted);
+        border-radius: 0.5rem;
+      }
+      input[type="number"] {
+        width: 3.6rem;
+        padding: 0 0.3rem;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      input[type="checkbox"] {
+        min-height: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0 0.35rem 0 0;
+        vertical-align: -0.2rem;
+        accent-color: var(--accent);
+      }
+      select {
+        padding: 0 0.5rem;
+      }
+      .choices {
+        margin-top: 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem 1.3rem;
+      }
+      #strap {
+        margin: 1.1rem 0;
+        padding: 0.9rem;
+        background: var(--accent-soft);
+        border-radius: 0.75rem;
+      }
+      #strap p {
+        margin: 0.6rem auto;
+      }
+      #link {
+        width: 100%;
+        padding: 0 0.6rem;
+      }
+      #phase {
+        font: 700 clamp(2rem, 9vw, 3.2rem) / 1.1 var(--serif);
+      }
+      #clock {
+        font-size: clamp(5.5rem, 29vw, 12rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      #round,
+      #heart,
+      #strap-bpm {
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+      #run p {
+        margin: 0.35rem auto;
+      }
+      #run .controls {
+        margin: 1.1rem 0;
+      }
+      /* Work fills the panel with color so the phase is clear from a treadmill. */
+      .working {
+        color: var(--bg);
+        background: var(--accent);
+      }
+      .working :focus-visible {
+        outline-color: var(--bg);
+      }
+      .quiet,
+      footer {
+        font-size: var(--small);
+        color: var(--muted);
+      }
+      .working .quiet {
+        color: inherit;
+      }
+      dt {
+        font-weight: 700;
+      }
+      dd {
+        margin: 0.15em 0 0.9em;
+      }
+      ul {
+        padding-left: 1.35rem;
+      }
+      li {
+        padding-left: 0.25rem;
+        margin: 0.65em 0;
+      }
+      li::marker {
+        color: var(--accent);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Interval timer with voice</h1>
+      <section id="timer" aria-label="Interval timer">
+        <noscript>Turn on JavaScript to use the timer.</noscript>
+        <form id="setup" novalidate hidden>
+          <div class="controls" role="group" aria-label="Presets">
+            <button type="button" data-preset="norwegian">Norwegian 4x4</button>
+            <button type="button" data-preset="fours">4x4</button>
+            <button type="button" data-preset="thirties">30/30</button>
+            <button type="button" data-preset="tabata">Tabata</button>
+            <button type="button" data-preset="runwalk">Run/walk</button>
+          </div>
+          <div class="fields">
+            <span>Warm-up</span>
+            <label
+              ><input
+                id="warmup-min"
+                aria-label="Warm-up minutes"
+                type="number"
+                min="0"
+                max="99"
+              />
+              min
+            </label>
+            <label
+              ><input
+                id="warmup-sec"
+                aria-label="Warm-up seconds"
+                type="number"
+                min="0"
+                max="59"
+              />
+              sec
+            </label>
+            <span id="work-name">Work</span>
+            <label
+              ><input
+                id="work-min"
+                aria-label="Work minutes"
+                type="number"
+                min="0"
+                max="99"
+              />
+              min
+            </label>
+            <label
+              ><input
+                id="work-sec"
+                aria-label="Work seconds"
+                type="number"
+                min="0"
+                max="59"
+              />
+              sec
+            </label>
+            <span id="rest-name">Rest</span>
+            <label
+              ><input
+                id="rest-min"
+                aria-label="Rest minutes"
+                type="number"
+                min="0"
+                max="99"
+              />
+              min
+            </label>
+            <label
+              ><input
+                id="rest-sec"
+                aria-label="Rest seconds"
+                type="number"
+                min="0"
+                max="59"
+              />
+              sec
+            </label>
+            <span>Cool-down</span>
+            <label
+              ><input
+                id="cooldown-min"
+                aria-label="Cool-down minutes"
+                type="number"
+                min="0"
+                max="99"
+              />
+              min
+            </label>
+            <label
+              ><input
+                id="cooldown-sec"
+                aria-label="Cool-down seconds"
+                type="number"
+                min="0"
+                max="59"
+              />
+              sec
+            </label>
+            <span>Rounds</span>
+            <label
+              ><input
+                id="rounds"
+                type="number"
+                min="1"
+                max="99"
+                aria-label="Rounds"
+            /></label>
+          </div>
+          <p id="total"></p>
+          <div class="controls">
+            <button id="start" class="main">Start</button>
+          </div>
+          <div class="choices">
+            <label id="voice-choice"
+              ><input id="voice" type="checkbox" checked />Voice</label
+            >
+            <label><input id="beeps" type="checkbox" checked />Beeps</label>
+            <label
+              >Say
+              <select id="say">
+                <option value="work">work and rest</option>
+                <option value="run">run and walk</option>
+              </select></label
+            >
+          </div>
+          <div id="strap">
+            <div id="strap-choice" hidden>
+              <label
+                ><input id="until" type="checkbox" />Rest until my heart rate
+                drops to</label
+              >
+              <label
+                ><input
+                  id="target"
+                  type="number"
+                  min="40"
+                  max="220"
+                  value="120"
+                  aria-label="Heart rate that ends the rest"
+                />
+                BPM</label
+              >
+            </div>
+            <p id="strap-bpm" hidden></p>
+            <p id="strap-note" role="status"></p>
+            <button type="button" id="connect" hidden>Connect my strap</button>
+          </div>
+          <p class="controls">
+            <button type="button" id="sample">Hear a sample</button>
+            <button type="button" id="copy">Copy link to this timer</button>
+          </p>
+          <p id="copied" role="status"></p>
+          <input id="link" aria-label="Link to this timer" readonly hidden />
+        </form>
+        <div id="run" hidden>
+          <div id="phase"></div>
+          <div id="clock" role="timer"></div>
+          <p id="round"></p>
+          <p id="heart" hidden></p>
+          <p id="next"></p>
+          <div class="controls">
+            <button type="button" id="pause">Pause</button>
+            <button type="button" id="skip">Skip</button>
+            <button type="button" id="stop">Stop</button>
+          </div>
+          <p id="screen" class="quiet" role="status"></p>
+        </div>
+      </section>
+
+      <h2>What’s in each preset?</h2>
+      <dl>
+        <dt>Norwegian 4x4</dt>
+        <dd>
+          Warm up for 10 minutes. Go hard for 4 minutes, four times, with 3 easy
+          minutes between them. Cool down for 5.
+          <a href="https://www.ntnu.edu/cerg/advice"
+            >The Norwegian university behind it</a
+          >
+          puts the hard parts at 85 to 95 percent of your maximum heart rate.
+          <a href="/audio-heart-rate/heart-rate-zone-calculator/"
+            >Work out your maximum</a
+          >.
+        </dd>
+        <dt>4x4</dt>
+        <dd>
+          The same four rounds on their own. Use it if you’ve already warmed up.
+        </dd>
+        <dt>30/30</dt>
+        <dd>
+          Run 30 seconds fast, then 30 seconds easy. In
+          <a href="https://pubmed.ncbi.nlm.nih.gov/10638376/"
+            >a study of eight distance runners</a
+          >, they spent more time at their maximum oxygen uptake this way than
+          in one long hard run.
+        </dd>
+        <dt>Tabata</dt>
+        <dd>
+          Work for 20 seconds, rest for 10 and do it 8 times.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/8897392/"
+            >The original study</a
+          >
+          was done on exercise bikes, and 7 or 8 rounds wore people out.
+        </dd>
+        <dt>Run/walk</dt>
+        <dd>
+          Run for 1 minute and walk for a minute and a half, 8 times, with a 5
+          minute walk at each end. It’s week 1 of
+          <a
+            href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan"
+            >the NHS Couch to 5K plan</a
+          >.
+        </dd>
+      </dl>
+      <p>
+        There’s no rest after the last round. You go right to the cool-down.
+      </p>
+
+      <h2>Rest until your heart rate drops</h2>
+      <p>
+        Some days 3 minutes is plenty. Some days you’re still breathing hard. If
+        you have a Bluetooth chest strap and Chrome on Android, you can let your
+        heart rate decide. Pick a number and connect the strap.
+      </p>
+      <p>
+        I ignore the first 10 seconds of each rest, because your heart rate lags
+        behind your legs. After that, the first reading at or below your number
+        gives you 5 seconds to get moving. If you never get there, the next
+        round starts when your longest rest runs out.
+      </p>
+      <p>
+        The box starts at 120, but that’s only an example. Strap giving you
+        trouble?
+        <a href="/audio-heart-rate/check-your-strap/">Check it here</a>.
+      </p>
+
+      <h2>Before you start running</h2>
+      <ul>
+        <li>
+          Keep this page open with the screen on. If you lock your phone or
+          switch apps, your browser can cut off the voice and the beeps.
+        </li>
+        <li>
+          This page can’t turn your music down while it talks. Lower the music a
+          little, then tap “Hear a sample”.
+        </li>
+        <li>Once the page is open, you can lose your signal and keep going.</li>
+        <li>
+          Your settings stay in the link. Bookmark it or send it to a friend.
+          This page doesn’t save or send your heart rate.
+        </li>
+        <li>
+          If you have a heart condition, or you get chest pain or dizzy when you
+          exercise, talk to your doctor before hard intervals. (<a
+            href="https://pubmed.ncbi.nlm.nih.gov/21694556/"
+            >American College of Sports Medicine</a
+          >)
+        </li>
+      </ul>
+    </main>
+    <footer>
+      I’m Thomas, a physical therapist. I made
+      <a
+        href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;utm_source=website&amp;utm_campaign=interval-timer-with-voice&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dinterval-timer-with-voice"
+        >Audio Heart Rate: HR Intervals</a
+      >
+      for Android to run these intervals and say your heart rate out loud with
+      the screen off. It’s free with ads, permanently removable with a small
+      in-app purchase.
+    </footer>
+    <script src="/audio-heart-rate/assets/came-from.js"></script>
+    <script type="module">
+      const serviceId = 0x180d;
+      const measurementId = 0x2a37;
+      const readySeconds = 10;
+      const freshMs = 5000;
+      const lagMs = 10000;
+      const goMs = 5000;
+      const retryMs = 5000;
+      const presets = Object.freeze({
+        norwegian: {
+          warmup: 600,
+          work: 240,
+          rest: 180,
+          rounds: 4,
+          cooldown: 300,
+        },
+        fours: { warmup: 0, work: 240, rest: 180, rounds: 4, cooldown: 0 },
+        thirties: {
+          warmup: 600,
+          work: 30,
+          rest: 30,
+          rounds: 10,
+          cooldown: 300,
+        },
+        tabata: { warmup: 0, work: 20, rest: 10, rounds: 8, cooldown: 0 },
+        runwalk: {
+          warmup: 300,
+          work: 60,
+          rest: 90,
+          rounds: 8,
+          cooldown: 300,
+          say: "run",
+        },
+      });
+      const strapNotes = Object.freeze({
+        ready: "Put on your chest strap and turn on Bluetooth.",
+        unsupported:
+          "With a chest strap, this timer can also rest until your heart rate drops. This browser can’t connect to one. Try Chrome on Android.",
+        choosing: "Pick your strap from the list.",
+        connecting: "Connecting to your strap…",
+        waiting:
+          "Your strap is connected! Wet the two patches and give it a minute or two to start reading.",
+        denied:
+          "The browser needs permission to find your strap. On Android, open Chrome’s app permissions and allow Nearby devices.",
+        off: "Bluetooth is off or this device doesn’t have it. Turn it on and try again.",
+        live: "Your strap is sending your heart rate!",
+        canceled:
+          "No strap was selected. If Bluetooth is off, turn it on. Try again and pick your strap from the list.",
+        failed:
+          "I couldn’t connect. Disconnect your strap from your watch or bike computer and try again.",
+        lost: "Your strap lost its connection. I’m trying to get it back. Until then, rests run on the clock.",
+      });
+      const names = Object.freeze({
+        ready: "Get ready",
+        warmup: "Warm-up",
+        cooldown: "Cool-down",
+      });
+      const canConnect = !!navigator.bluetooth?.requestDevice;
+      const canSpeak = "speechSynthesis" in window;
+
+      const $ = (id) => document.getElementById(id);
+      let run;
+      let strap;
+      let reading;
+      let audio;
+
+      // Settings
+
+      const limit = (value, low, high) =>
+        Math.min(high, Math.max(low, Math.floor(Number(value)) || 0));
+
+      function settings() {
+        const time = (name) =>
+          limit($(name + "-min").value, 0, 99) * 60 +
+          limit($(name + "-sec").value, 0, 999);
+        return {
+          warmup: time("warmup"),
+          work: time("work"),
+          rest: time("rest"),
+          rounds: limit($("rounds").value, 1, 99),
+          cooldown: time("cooldown"),
+          say: $("say").value,
+          until: $("until").checked ? limit($("target").value, 40, 220) : 0,
+        };
+      }
+
+      function fill({ say = "work", until = 0, rounds, ...times }) {
+        for (const name of ["warmup", "work", "rest", "cooldown"]) {
+          const seconds = Math.min(times[name], 99 * 60 + 59);
+          $(name + "-min").value = Math.floor(seconds / 60);
+          $(name + "-sec").value = String(seconds % 60).padStart(2, "0");
+        }
+        $("rounds").value = rounds;
+        $("say").value = say;
+        $("until").checked = !!until;
+        if (until) $("target").value = until;
+      }
+
+      function address() {
+        const { say, until, ...numbers } = settings();
+        const parts = new URLSearchParams(numbers);
+        if (say === "run") parts.set("say", say);
+        if (until) parts.set("until", until);
+        return location.origin + location.pathname + "#" + parts;
+      }
+
+      function fromAddress() {
+        const given = new URLSearchParams(location.hash.slice(1));
+        const seconds = (name) => limit(given.get(name), 0, 5999);
+        if (seconds("work") < 5) return presets.norwegian;
+        return {
+          warmup: seconds("warmup"),
+          work: seconds("work"),
+          rest: seconds("rest"),
+          rounds: limit(given.get("rounds"), 1, 99),
+          cooldown: seconds("cooldown"),
+          say: given.get("say") === "run" ? "run" : "work",
+          until: given.has("until") ? limit(given.get("until"), 40, 220) : 0,
+        };
+      }
+
+      function plan({ warmup, work, rest, rounds, cooldown }) {
+        const steps = [
+          warmup
+            ? { kind: "warmup", seconds: warmup }
+            : { kind: "ready", seconds: readySeconds },
+        ];
+        for (let round = 1; round <= rounds; round++) {
+          steps.push({ kind: "work", seconds: work, round });
+          if (rest && round < rounds)
+            steps.push({ kind: "rest", seconds: rest, round });
+        }
+        if (cooldown) steps.push({ kind: "cooldown", seconds: cooldown });
+        return steps;
+      }
+
+      const clockText = (seconds) =>
+        Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+
+      function spokenTime(seconds) {
+        const part = (count, unit) =>
+          count ? count + " " + unit + (count === 1 ? "" : "s") : "";
+        return [
+          part(Math.floor(seconds / 60), "minute"),
+          part(seconds % 60, "second"),
+        ]
+          .filter(Boolean)
+          .join(" ");
+      }
+
+      function stepName({ kind }, say) {
+        if (kind === "work") return say === "run" ? "Run" : "Work";
+        if (kind === "rest") return say === "run" ? "Walk" : "Rest";
+        return names[kind];
+      }
+
+      function showSetup() {
+        const now = settings();
+        for (const button of document.querySelectorAll("[data-preset]")) {
+          const preset = { say: "work", ...presets[button.dataset.preset] };
+          button.setAttribute(
+            "aria-pressed",
+            Object.keys(preset).every((key) => preset[key] === now[key]),
+          );
+        }
+        $("work-name").textContent = stepName({ kind: "work" }, now.say);
+        const rest = stepName({ kind: "rest" }, now.say);
+        $("rest-name").textContent =
+          now.until && canConnect ? "Longest " + rest.toLowerCase() : rest;
+        const total = plan(now)
+          .filter(({ kind }) => kind !== "ready")
+          .reduce((sum, { seconds }) => sum + seconds, 0);
+        $("total").textContent =
+          (now.until && canConnect ? "Up to " : "") +
+          clockText(total) +
+          " in all" +
+          (now.warmup
+            ? "."
+            : ", after " + readySeconds + " seconds to get ready.");
+        $("connect").hidden = !canConnect || !(now.until || strap);
+        $("copied").textContent = "";
+        $("link").hidden = true;
+      }
+
+      function changed() {
+        history.replaceState(null, "", new URL(address()).hash);
+        showSetup();
+      }
+
+      // Sound
+
+      function beep(frequency, seconds = 0.15) {
+        if (!$("beeps").checked || !audio) return;
+        const tone = audio.createOscillator();
+        const level = audio.createGain();
+        const now = audio.currentTime;
+        tone.frequency.value = frequency;
+        level.gain.setValueAtTime(0.5, now);
+        level.gain.exponentialRampToValueAtTime(0.001, now + seconds);
+        tone.connect(level).connect(audio.destination);
+        tone.start(now);
+        tone.stop(now + seconds);
+      }
+
+      function speak(text) {
+        if (!canSpeak || !$("voice").checked) return;
+        // Some Android voices drop a line that follows a needless cancel.
+        if (speechSynthesis.speaking || speechSynthesis.pending)
+          speechSynthesis.cancel();
+        const line = new SpeechSynthesisUtterance(text);
+        line.lang = "en-US";
+        // A voice stored on the device keeps talking without a signal.
+        const local = speechSynthesis
+          .getVoices()
+          .filter((voice) => voice.localService && /^en/i.test(voice.lang));
+        const voice =
+          local.find((voice) => voice.default) ??
+          local.find((voice) => /^en.US/i.test(voice.lang)) ??
+          local[0];
+        if (voice) line.voice = voice;
+        speechSynthesis.speak(line);
+      }
+
+      // Browsers only allow sound that starts from a tap.
+      function unlockSound() {
+        const Audio = window.AudioContext ?? window.webkitAudioContext;
+        if (Audio) audio ??= new Audio();
+        audio?.resume();
+      }
+
+      // Timer
+
+      const step = () => run.steps[run.index];
+      const heartRate = () =>
+        reading && Date.now() - reading.at < freshMs ? reading.bpm : 0;
+
+      function announce() {
+        const { kind, seconds, round } = step();
+        const { say, rounds, until } = run.settings;
+        beep(kind === "work" ? 990 : 440, 0.4);
+        const words = [stepName(step(), say)];
+        if (kind === "work")
+          words.push(
+            round === rounds && rounds > 1
+              ? "Last round"
+              : "Round " + round + " of " + rounds,
+          );
+        if (kind === "rest" && until && heartRate())
+          words.push(
+            "Your heart rate is " + heartRate(),
+            "Next round at " + until,
+          );
+        else if (seconds >= 60) words.push(spokenTime(seconds));
+        speak(words.join(". ") + ".");
+      }
+
+      function go(index, at) {
+        run.index = index;
+        run.startsAt = at;
+        run.endsAt = at + step().seconds * 1000;
+        run.second = step().seconds;
+        run.reached = false;
+        if (step().kind === "ready") run.beganAt = run.endsAt;
+        else run.beganAt = Math.min(run.beganAt ?? at, at);
+      }
+
+      // A phone can stop timers while it sleeps, so each tick works from the clock.
+      function tick() {
+        clearTimeout(run?.timer);
+        if (!run || run.paused) return;
+        const now = Date.now();
+        let moved = false;
+        while (run.endsAt <= now) {
+          if (run.index === run.steps.length - 1) return finish(run.endsAt);
+          go(run.index + 1, run.endsAt);
+          moved = true;
+        }
+        if (moved) announce();
+        checkHeart(now);
+        const second = Math.ceil((run.endsAt - now) / 1000);
+        const passed = (mark) => run.second > mark && second === mark;
+        const { kind, seconds } = step();
+        if (second < run.second && second <= 3) beep(660);
+        else if (seconds >= 30 && passed(10)) speak("10 seconds.");
+        else if (
+          kind !== "rest" &&
+          seconds >= 120 &&
+          passed(Math.floor(seconds / 2))
+        )
+          speak("Halfway.");
+        run.second = second;
+        show();
+        run.timer = setTimeout(tick, (run.endsAt - now) % 1000 || 1000);
+      }
+
+      function checkHeart(now) {
+        const bpm = heartRate();
+        if (
+          step().kind !== "rest" ||
+          !run.settings.until ||
+          run.reached ||
+          !bpm ||
+          bpm > run.settings.until ||
+          now - run.startsAt < lagMs ||
+          run.endsAt - now <= goMs
+        )
+          return;
+        run.reached = true;
+        run.endsAt = now + goMs;
+        run.second = goMs / 1000;
+        speak("Down to " + bpm + ". Go in 5 seconds.");
+      }
+
+      function show() {
+        const { kind, round } = step();
+        const { say, rounds, until } = run.settings;
+        const next = run.steps[run.index + 1];
+        $("timer").classList.toggle("working", kind === "work");
+        $("phase").textContent = run.paused ? "Paused" : stepName(step(), say);
+        $("clock").textContent = clockText(run.second);
+        $("round").textContent = round
+          ? "Round " + round + " of " + rounds
+          : rounds + (rounds === 1 ? " round" : " rounds");
+        $("next").textContent = next
+          ? "Next: " +
+            stepName(next, say).toLowerCase() +
+            (next.kind === "rest" && until && strap ? " until " + until : "") +
+            ", " +
+            (next.kind === "rest" && until && strap ? "up to " : "") +
+            clockText(next.seconds)
+          : "Last one!";
+        $("heart").hidden = !(until && canConnect);
+        $("heart").textContent = !strap
+          ? "No strap connected. Rests run on the clock."
+          : heartRate()
+            ? heartRate() + " BPM" + (kind === "rest" ? ", go at " + until : "")
+            : "No heart rate yet. Rests run on the clock.";
+        $("pause").textContent = run.paused ? "Resume" : "Pause";
+      }
+
+      function start() {
+        const chosen = settings();
+        if (chosen.work < 5) {
+          $("total").textContent = "Work needs at least 5 seconds.";
+          $("work-sec").focus();
+          return;
+        }
+        unlockSound();
+        run = { settings: chosen, steps: plan(chosen) };
+        go(0, Date.now());
+        $("setup").hidden = true;
+        $("run").hidden = false;
+        $("pause").hidden = $("skip").hidden = false;
+        $("stop").textContent = "Stop";
+        announce();
+        tick();
+        keepAwake();
+        $("timer").scrollIntoView({ block: "start" });
+        $("pause").focus({ preventScroll: true });
+      }
+
+      function endRun() {
+        clearTimeout(run.timer);
+        run.lock?.release();
+        run = undefined;
+        $("timer").classList.remove("working");
+        $("heart").hidden = true;
+        $("next").textContent = $("screen").textContent = "";
+      }
+
+      function finish(at) {
+        const seconds = Math.round((at - run.beganAt) / 1000);
+        endRun();
+        beep(990, 0.8);
+        speak("All done.");
+        $("phase").textContent = "All done!";
+        $("clock").textContent = clockText(Math.max(0, seconds));
+        $("round").textContent = "That’s your whole workout.";
+        $("pause").hidden = $("skip").hidden = true;
+        $("stop").textContent = "Back to the timer";
+        $("stop").focus({ preventScroll: true });
+      }
+
+      function back() {
+        if (run) {
+          if (canSpeak) speechSynthesis.cancel();
+          endRun();
+        }
+        $("run").hidden = true;
+        $("setup").hidden = false;
+        showSetup();
+        $("start").focus({ preventScroll: true });
+      }
+
+      function pause() {
+        const now = Date.now();
+        if (run.paused) {
+          const away = now - run.paused;
+          run.startsAt += away;
+          run.endsAt += away;
+          run.beganAt += away;
+          run.paused = 0;
+          unlockSound();
+          tick();
+          keepAwake();
+        } else {
+          run.paused = now;
+          clearTimeout(run.timer);
+          if (canSpeak) speechSynthesis.cancel();
+          run.lock?.release();
+          $("screen").textContent = "";
+          show();
+        }
+      }
+
+      function skip() {
+        const now = Date.now();
+        const wasPaused = run.paused;
+        if (wasPaused) run.beganAt += now - wasPaused;
+        run.paused = 0;
+        if (run.index === run.steps.length - 1) return finish(now);
+        go(run.index + 1, now);
+        unlockSound();
+        announce();
+        tick();
+        if (wasPaused) keepAwake();
+      }
+
+      async function keepAwake() {
+        const mine = run;
+        const say = (awake) => {
+          if (run !== mine || mine.paused) return;
+          $("screen").textContent = awake
+            ? "Your screen will stay on while the timer runs."
+            : "This browser won’t let me keep your screen on. Set your phone’s screen to stay on longer, or the timer may go quiet.";
+        };
+        try {
+          const lock = await navigator.wakeLock.request("screen");
+          if (run !== mine || mine.paused) return lock.release();
+          mine.lock = lock;
+          lock.addEventListener("release", () => {
+            if (mine.lock === lock && !document.hidden) say(false);
+          });
+          say(true);
+        } catch {
+          say(false);
+        }
+      }
+
+      // Strap
+
+      // Heart Rate Service 1.0 §3.1.1.1. Bit 1 only reports contact when bit 2 is set.
+      function parseMeasurement(value) {
+        if (!value || value.byteLength < 2) return 0;
+        const flags = value.getUint8(0);
+        if ((flags & 6) === 4) return 0;
+        if (!(flags & 1)) return value.getUint8(1);
+        return value.byteLength < 3 ? 0 : value.getUint16(1, true);
+      }
+
+      // Chrome uses NotFoundError for both a canceled chooser and denied scans.
+      function failure({ name, message }, choosing) {
+        if (
+          ["SecurityError", "NotAllowedError"].includes(name) ||
+          /denied.*permission|disabled Web Bluetooth|globally disabled/i.test(
+            message,
+          )
+        )
+          return "denied";
+        if (
+          /powered off|turned off|is off|not (available|supported)/i.test(
+            message,
+          )
+        )
+          return "off";
+        return choosing && name === "NotFoundError" ? "canceled" : "failed";
+      }
+
+      function showStrap(note) {
+        if ($("strap-note").textContent !== strapNotes[note])
+          $("strap-note").textContent = strapNotes[note];
+        $("strap-bpm").hidden = note !== "live";
+        $("connect").textContent = strap
+          ? "Disconnect"
+          : note === "ready"
+            ? "Connect my strap"
+            : "Try again";
+        $("connect").hidden = !canConnect || !($("until").checked || strap);
+      }
+
+      function readHeart({ target }) {
+        const bpm = parseMeasurement(target.value);
+        if (!bpm) return;
+        clearTimeout(reading?.timer);
+        const timer = setTimeout(() => showStrap("waiting"), freshMs);
+        reading = { bpm, at: Date.now(), timer };
+        $("strap-bpm").textContent = bpm + " BPM";
+        showStrap("live");
+        if (run && !run.paused) tick();
+      }
+
+      function forgetReading() {
+        clearTimeout(reading?.timer);
+        reading = undefined;
+      }
+
+      async function listen(session) {
+        const { signal } = session.controller;
+        const server = await session.device.gatt.connect();
+        if (signal.aborted) return server.disconnect();
+        const service = await server.getPrimaryService(serviceId);
+        const heart = await service.getCharacteristic(measurementId);
+        if (signal.aborted) return;
+        heart.addEventListener("characteristicvaluechanged", readHeart, {
+          signal,
+        });
+        await heart.startNotifications();
+        if (!signal.aborted) showStrap("waiting");
+      }
+
+      async function reconnect(session) {
+        if (session.retrying || strap !== session) return;
+        const { gatt } = session.device;
+        session.retrying = true;
+        forgetReading();
+        showStrap("lost");
+        do {
+          await new Promise((resolve) => setTimeout(resolve, retryMs));
+          if (strap === session)
+            await listen(session).catch(() => gatt.disconnect());
+        } while (strap === session && !gatt.connected);
+        session.retrying = false;
+      }
+
+      async function connect() {
+        const session = { controller: new AbortController() };
+        strap = session;
+        showStrap("choosing");
+        let choosing = true;
+        try {
+          session.device = await navigator.bluetooth.requestDevice({
+            filters: [{ services: [serviceId] }],
+          });
+          choosing = false;
+          if (strap !== session) return;
+          showStrap("connecting");
+          await listen(session);
+          if (strap !== session) return;
+          session.device.addEventListener(
+            "gattserverdisconnected",
+            () => reconnect(session),
+            { signal: session.controller.signal },
+          );
+          if (!session.device.gatt.connected) reconnect(session);
+        } catch (error) {
+          if (strap === session) disconnect(failure(error, choosing));
+        }
+      }
+
+      function disconnect(note = "ready") {
+        const session = strap;
+        strap = undefined;
+        forgetReading();
+        session?.controller.abort();
+        session?.device?.gatt.disconnect();
+        showStrap(note);
+      }
+
+      // Page
+
+      $("setup").addEventListener("submit", (event) => {
+        event.preventDefault();
+        start();
+      });
+      $("setup").addEventListener("input", (event) => {
+        if (event.target.type !== "checkbox" || event.target.id === "until")
+          changed();
+      });
+      $("setup").addEventListener("change", (event) => {
+        if (event.target.type === "number") fill(settings());
+      });
+      for (const button of document.querySelectorAll("[data-preset]"))
+        button.addEventListener("click", () => {
+          const { until } = settings();
+          fill({ ...presets[button.dataset.preset], until });
+          changed();
+        });
+      $("sample").addEventListener("click", () => {
+        unlockSound();
+        beep(990, 0.4);
+        speak(
+          stepName({ kind: "work" }, $("say").value) +
+            ". Round 1 of " +
+            settings().rounds +
+            ".",
+        );
+      });
+      $("copy").addEventListener("click", async () => {
+        const link = address();
+        try {
+          await navigator.clipboard.writeText(link);
+          $("copied").textContent = "Copied. The link opens this same timer.";
+        } catch {
+          $("link").value = link;
+          $("link").hidden = false;
+          $("link").select();
+          $("copied").textContent = "Copy this link:";
+        }
+      });
+      $("pause").addEventListener("click", pause);
+      $("skip").addEventListener("click", skip);
+      $("stop").addEventListener("click", back);
+      $("connect").addEventListener("click", () =>
+        strap ? disconnect() : connect(),
+      );
+      window.addEventListener("pagehide", () => strap && disconnect());
+      window.addEventListener("hashchange", () => {
+        if (run) return;
+        fill(fromAddress());
+        showSetup();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden || !run || run.paused) return;
+        audio?.resume();
+        tick();
+        if (run) keepAwake();
+      });
+
+      // Chrome only starts loading its voices when a page first asks for them.
+      if (canSpeak) speechSynthesis.getVoices();
+      fill(fromAddress());
+      $("voice-choice").hidden = !canSpeak;
+      $("strap-choice").hidden = !canConnect;
+      showStrap(canConnect ? "ready" : "unsupported");
+      showSetup();
+      $("setup").hidden = false;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heart rate zone calculator: by age, max or resting heart rate</title>
+    <meta
+      name="description"
+      content="Work out your heart rate zones from your age or your own maximum. See the percent of max and Karvonen zones side by side, and how far off each formula can be."
+    />
+    <meta name="author" content="Thomas" />
+    <link
+      rel="canonical"
+      href="https://www.colephysicaltherapy.com/audio-heart-rate/heart-rate-zone-calculator/"
+    />
+    <link rel="icon" href="/audio-heart-rate/assets/icon.png" />
+    <meta
+      property="og:title"
+      content="Heart rate zone calculator: by age, max or resting heart rate"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cole Physical Therapy" />
+    <meta
+      property="og:url"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/heart-rate-zone-calculator/"
+    />
+    <meta
+      property="og:description"
+      content="Work out your heart rate zones from your age or your own maximum. See the percent of max and Karvonen zones side by side, and how far off each formula can be."
+    />
+    <meta
+      property="og:image"
+      content="https://www.colephysicaltherapy.com/audio-heart-rate/assets/banner.png"
+    />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Audio HR heart and stopwatch with headphones and a crossed-out watch"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Heart rate zone calculator",
+        "url": "https://www.colephysicaltherapy.com/audio-heart-rate/heart-rate-zone-calculator/",
+        "description": "Work out your heart rate zones from your age or your own maximum. See the percent of max and Karvonen zones side by side, and how far off each formula can be.",
+        "author": { "@type": "Person", "name": "Thomas" },
+        "applicationCategory": "HealthApplication",
+        "browserRequirements": "JavaScript",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-US"
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --panel: #fff;
+        --ink: #1f2421;
+        --muted: #5c655e;
+        --line: #e3ded4;
+        --accent: #2f6b5e;
+        --accent-soft: #eaf1ee;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --space: clamp(1.15rem, 4vw, 2.5rem);
+        --small: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121816;
+          --panel: #1c2521;
+          --ink: #f6f4ef;
+          --muted: #b5c2bc;
+          --line: #39473f;
+          --accent: #9cdeca;
+          --accent-soft: #203931;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 50rem;
+        padding: var(--space) var(--space) 2rem;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          1.075rem/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 7vw, 3.45rem);
+        text-align: center;
+        margin: 0.2em 0 0.55em;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        margin: 1.15em 0 0.5em;
+      }
+      section {
+        padding: 1.2rem 0.9rem;
+        text-align: center;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        text-wrap: pretty;
+      }
+      section p {
+        margin: 0.8rem auto;
+        max-width: 32rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+      }
+      button {
+        min-width: 0;
+        min-height: 3rem;
+        padding: 0.65rem clamp(0.65rem, 2.6vw, 1.35rem);
+        font: inherit;
+        font-weight: 700;
+        font-size: 1rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--accent);
+        background: var(--panel);
+        color: var(--accent);
+        cursor: pointer;
+      }
+      button:hover {
+        text-decoration: underline;
+      }
+      #copy {
+        color: var(--bg);
+        background: var(--accent);
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: center;
+        align-items: center;
+        gap: 0.7rem 1rem;
+        text-align: left;
+      }
+      .fields label {
+        font-weight: 700;
+      }
+      .fields small {
+        display: block;
+        color: var(--muted);
+        font-weight: 400;
+        font-size: var(--small);
+      }
+      input[type="number"] {
+        width: 5rem;
+        min-height: 2.75rem;
+        padding: 0 0.5rem;
+        font: inherit;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--muted);
+        border-radius: 0.5rem;
+      }
+      input[type="radio"] {
+        width: 1.2rem;
+        height: 1.2rem;
+        margin: 0 0.4rem 0 0;
+        vertical-align: -0.18rem;
+        accent-color: var(--accent);
+      }
+      table {
+        width: 100%;
+        margin: 1.1rem 0;
+        border-collapse: collapse;
+        text-align: left;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: normal;
+      }
+      caption {
+        margin-bottom: 0.5rem;
+        font: 700 1.3rem/1.2 var(--serif);
+      }
+      th,
+      td {
+        padding: 0.55em 0.5em;
+        border-bottom: 1px solid var(--line);
+      }
+      thead th {
+        color: var(--accent);
+        background: var(--accent-soft);
+        vertical-align: bottom;
+      }
+      tbody th {
+        font-weight: 400;
+      }
+      #zones tbody th {
+        white-space: nowrap;
+      }
+      td strong {
+        font-size: 1.2rem;
+        white-space: nowrap;
+      }
+      @media (max-width: 28rem) {
+        table {
+          font-size: var(--small);
+        }
+        th,
+        td {
+          padding-inline: 0.35em;
+        }
+        td strong {
+          font-size: 1.05rem;
+        }
+      }
+      #text {
+        width: 100%;
+        min-height: 12rem;
+        font: inherit;
+      }
+      #error {
+        padding: 0.9rem;
+        text-align: left;
+        background: var(--accent-soft);
+        border-radius: 0.75rem;
+      }
+      footer {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        font-size: var(--small);
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+      dt {
+        font-weight: 700;
+      }
+      dd {
+        margin: 0.15em 0 0.9em;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+          --bg: #fff;
+          --panel: #fff;
+          --ink: #000;
+          --muted: #333;
+          --accent: #000;
+          --accent-soft: #fff;
+        }
+        .fields,
+        .controls,
+        #about,
+        #prompt,
+        #copied {
+          display: none;
+        }
+        section {
+          border: 0;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Heart rate zone calculator</h1>
+      <section aria-label="Heart rate zone calculator">
+        <noscript>Turn on JavaScript to work out your zones.</noscript>
+        <form class="fields" novalidate>
+          <label for="age">Age</label>
+          <input
+            id="age"
+            type="number"
+            min="18"
+            max="100"
+            inputmode="numeric"
+          />
+          <label for="max"
+            >Maximum heart rate
+            <small>If you know it. It replaces the age formula.</small></label
+          >
+          <input
+            id="max"
+            type="number"
+            min="100"
+            max="230"
+            inputmode="numeric"
+          />
+          <label for="rest"
+            >Resting heart rate
+            <small>Optional. Adds the Karvonen zones.</small></label
+          >
+          <input
+            id="rest"
+            type="number"
+            min="25"
+            max="110"
+            inputmode="numeric"
+          />
+        </form>
+        <p id="prompt" role="status"></p>
+        <div id="results" hidden>
+          <table id="formulas">
+            <caption>
+              Your maximum from your age
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Formula</th>
+                <th scope="col">Maximum</th>
+                <th scope="col">Typical miss</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <table id="zones">
+            <caption>
+              Your zones in beats per minute
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Zone</th>
+                <th scope="col">Percent of maximum</th>
+                <th scope="col" id="reserve">Percent of reserve (Karvonen)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="error"></p>
+          <div class="controls">
+            <button type="button" id="copy">Copy my zones</button>
+            <button type="button" id="print">Print</button>
+          </div>
+          <p id="copied" role="status"></p>
+          <textarea
+            id="text"
+            aria-label="Your zones as text"
+            readonly
+            hidden
+          ></textarea>
+        </div>
+      </section>
+
+      <div id="about">
+        <h2>Which column should you use?</h2>
+        <dl>
+          <dt>Percent of maximum</dt>
+          <dd>
+            Take your maximum and multiply. It’s what
+            <a href="https://www.polar.com/us-en/guide/heart-rate-zones"
+              >Polar</a
+            >
+            uses for its five zones, and it’s easy to check by hand.
+          </dd>
+          <dt>Percent of reserve, or Karvonen</dt>
+          <dd>
+            Your reserve is the gap between your resting heart rate and your
+            maximum. The idea goes back to
+            <a href="https://pubmed.ncbi.nlm.nih.gov/13470504/"
+              >Karvonen’s 1957 study</a
+            >. On a treadmill,
+            <a href="https://pubmed.ncbi.nlm.nih.gov/9502363/"
+              >it closely follows how much of your oxygen reserve you’re
+              using</a
+            >.
+          </dd>
+        </dl>
+        <p>
+          The same zone comes out higher in the Karvonen column, so don’t mix
+          the two. Find out which one your watch or app uses and stay with it.
+        </p>
+
+        <h2>How far off can it be?</h2>
+        <p>
+          Pretty far. A typical miss of 11 beats means about two out of three
+          people land within 11 beats of the formula. Everyone else is further
+          away. The first two numbers in the table come from
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3935487/"
+            >762 adults who rode a bike as hard as they could</a
+          >. The third is from
+          <a href="https://pubmed.ncbi.nlm.nih.gov/22376273/"
+            >3,320 healthy adults in Norway</a
+          >.
+        </p>
+        <p>
+          The zone lines are round numbers, too. In
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31479001/"
+            >a lab study of 100 people</a
+          >, the lactate threshold, where easy exercise starts to get harder,
+          came anywhere from 60 to 90 percent of maximum.
+        </p>
+        <p>
+          So check the number against your breathing. At a moderate effort
+          <a
+            href="https://www.cdc.gov/physical-activity-basics/measuring/index.html"
+            >you can talk but you can’t sing</a
+          >. If you can only get a few words out, you’re past it, whatever the
+          calculator says.
+        </p>
+
+        <h2>Questions</h2>
+        <dl>
+          <dt>Why don’t you ask if I’m a man or a woman?</dt>
+          <dd>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/11153730/"
+              >Tanaka’s study</a
+            >
+            found the same line for both. The Norwegian one found only minor
+            differences.
+          </dd>
+          <dt>How do I find my real maximum?</dt>
+          <dd>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7523886/"
+              >An exercise test that takes you to your limit</a
+            >
+            beats any formula. If a chest strap has ever shown you a steady
+            number higher than the estimate, your maximum is at least that high.
+          </dd>
+          <dt>What if I know my lactate threshold?</dt>
+          <dd>
+            Use that instead.
+            <a
+              href="https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/"
+              >Joe Friel’s guide</a
+            >
+            has the 30 minute test and the percentages for running.
+          </dd>
+          <dt>I take a beta blocker. Does this work for me?</dt>
+          <dd>
+            No. Beta blockers hold your heart rate down, so these formulas come
+            out too high. Even a formula made for
+            <a href="https://pubmed.ncbi.nlm.nih.gov/15523326/"
+              >people with heart disease who take them</a
+            >
+            typically missed by 18 beats. Ask your doctor what range to use. Do
+            the same if you have a heart condition.
+          </dd>
+        </dl>
+        <p>
+          Got your numbers? Use them to
+          <a href="/audio-heart-rate/zone-2-alarm/">set a zone 2 alarm</a>, or
+          pick one to end each rest in the
+          <a href="/audio-heart-rate/interval-timer-with-voice/"
+            >interval timer with voice</a
+          >.
+        </p>
+        <p>This page doesn’t save or send your numbers.</p>
+      </div>
+    </main>
+    <footer>
+      I’m Thomas, a physical therapist. I made
+      <a
+        href="https://play.google.com/store/apps/details?id=com.colephysicaltherapy.audiohr&amp;utm_source=website&amp;utm_campaign=heart-rate-zone-calculator&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpage%26utm_campaign%3Dheart-rate-zone-calculator"
+        >Audio Heart Rate: HR Intervals</a
+      >
+      for Android to tell you out loud when you leave your zone. It’s free with
+      ads, permanently removable with a small in-app purchase.
+    </footer>
+    <script src="/audio-heart-rate/assets/came-from.js"></script>
+    <script type="module">
+      // Typical miss is the standard error of the estimate each linked study reports.
+      const formulas = Object.freeze([
+        {
+          id: "tanaka",
+          name: "208 − 0.7 × age",
+          source: "Tanaka, 2001",
+          link: "https://pubmed.ncbi.nlm.nih.gov/11153730/",
+          miss: 11,
+          max: (age) => 208 - 0.7 * age,
+        },
+        {
+          id: "fox",
+          name: "220 − age",
+          source: "Fox, 1971",
+          link: "https://pubmed.ncbi.nlm.nih.gov/4945367/",
+          miss: 12,
+          max: (age) => 220 - age,
+        },
+        {
+          id: "nes",
+          name: "211 − 0.64 × age",
+          source: "Nes, 2013",
+          link: "https://pubmed.ncbi.nlm.nih.gov/22376273/",
+          miss: 11,
+          max: (age) => 211 - 0.64 * age,
+        },
+      ]);
+      const zones = Object.freeze([
+        ["Very light", 50, 60],
+        ["Light", 60, 70],
+        ["Moderate", 70, 80],
+        ["Hard", 80, 90],
+        ["Maximum", 90, 100],
+      ]);
+      const limits = Object.freeze({
+        age: "The formulas come from adults, so age goes from 18 to 100.",
+        max: "A maximum heart rate goes from 100 to 230 here.",
+        rest: "A resting heart rate goes from 25 to 110 here.",
+      });
+
+      const $ = (id) => document.getElementById(id);
+      let chosen = "tanaka";
+      let result;
+
+      const ofMaximum = (max, percent) => Math.round((max * percent) / 100);
+      const ofReserve = (max, rest, percent) =>
+        Math.round(rest + ((max - rest) * percent) / 100);
+      const range = (at, [, low, high]) => at(low) + " to " + at(high);
+
+      function element(tag, ...children) {
+        const made = document.createElement(tag);
+        made.append(...children);
+        return made;
+      }
+
+      // "4" may be the start of 45, so a low number is only a problem once one more digit can't fix it.
+      function read(problems) {
+        const values = {};
+        for (const id of ["age", "max", "rest"]) {
+          const { value, min, max, validity } = $(id);
+          const number = Number(value);
+          if (validity.badInput) problems.push(limits[id]);
+          else if (!value) continue;
+          else if (number >= min && number <= max) values[id] = number;
+          else if (number * 10 > max) problems.push(limits[id]);
+        }
+        return values;
+      }
+
+      function showFormulas(age, own) {
+        $("formulas").hidden = !age;
+        if (!age) return;
+        $("formulas").tBodies[0].replaceChildren(
+          ...formulas.map(({ id, name, source, link, miss, max }) => {
+            const pick = element("input");
+            pick.type = "radio";
+            pick.name = "formula";
+            pick.value = id;
+            pick.checked = !own && id === chosen;
+            pick.disabled = !!own;
+            const from = element("a", source);
+            from.href = link;
+            const row = element(
+              "th",
+              element("label", pick, name),
+              element("br"),
+              from,
+            );
+            row.scope = "row";
+            return element(
+              "tr",
+              row,
+              element("td", element("strong", String(Math.round(max(age))))),
+              element("td", miss + " beats"),
+            );
+          }),
+        );
+      }
+
+      function showZones({ max, rest }) {
+        $("reserve").hidden = !rest;
+        $("zones").tBodies[0].replaceChildren(
+          ...zones.map((zone, index) => {
+            const [label, low, high] = zone;
+            const name = element(
+              "th",
+              element("strong", String(index + 1)),
+              " " + label,
+              element("br"),
+              low + " to " + high + "%",
+            );
+            name.scope = "row";
+            const cell = (at) =>
+              element("td", element("strong", range(at, zone)));
+            return element(
+              "tr",
+              name,
+              cell((percent) => ofMaximum(max, percent)),
+              ...(rest
+                ? [cell((percent) => ofReserve(max, rest, percent))]
+                : []),
+            );
+          }),
+        );
+      }
+
+      function explainError({ max, own, miss }) {
+        if (own)
+          return (
+            "I used your own maximum of " +
+            max +
+            ", so no age formula is involved. The zones are only as good as that number."
+          );
+        const zone2 = (value) =>
+          range((percent) => ofMaximum(value, percent), zones[1]);
+        return (
+          "This says your maximum is " +
+          max +
+          ". It could easily be anywhere from " +
+          (max - miss) +
+          " to " +
+          (max + miss) +
+          ". At the low end, zone 2 by percent of maximum would be " +
+          zone2(max - miss) +
+          ". At the high end, it would be " +
+          zone2(max + miss) +
+          "."
+        );
+      }
+
+      function update() {
+        const problems = [];
+        const { age, max: own, rest } = read(problems);
+        const formula = formulas.find(({ id }) => id === chosen);
+        const max = own ?? (age && Math.round(formula.max(age)));
+        if (max && rest && max - rest < 30)
+          problems.push(
+            "Your maximum needs to be well above your resting heart rate.",
+          );
+        $("results").hidden = !max || problems.length > 0;
+        $("prompt").textContent =
+          problems.join(" ") ||
+          (max
+            ? rest
+              ? ""
+              : "Add your resting heart rate to see the Karvonen zones next to these."
+            : "Type your age or your maximum to see your zones.");
+        $("copied").textContent = "";
+        $("text").hidden = true;
+        if ($("results").hidden) return;
+        result = { age, own, max, rest, miss: formula.miss, formula };
+        showFormulas(age, own);
+        showZones(result);
+        $("error").textContent = explainError(result);
+      }
+
+      function asText({ age, own, max, rest, formula }) {
+        const from = own
+          ? "my own number"
+          : formula.name.replace("−", "-").replace("×", "x") + ", age " + age;
+        return [
+          "My heart rate zones in beats per minute",
+          "Maximum " +
+            max +
+            " (" +
+            from +
+            ")" +
+            (rest ? ", resting " + rest : ""),
+          ...zones.map(
+            (zone, index) =>
+              "Zone " +
+              (index + 1) +
+              ", " +
+              zone[1] +
+              " to " +
+              zone[2] +
+              "%: " +
+              range((percent) => ofMaximum(max, percent), zone) +
+              (rest
+                ? " of maximum, " +
+                  range((percent) => ofReserve(max, rest, percent), zone) +
+                  " of reserve (Karvonen)"
+                : ""),
+          ),
+          document.querySelector('link[rel="canonical"]').href,
+        ].join("\n");
+      }
+
+      document.querySelector("form").addEventListener("input", update);
+      document
+        .querySelector("form")
+        .addEventListener("submit", (event) => event.preventDefault());
+      $("formulas").addEventListener("change", ({ target }) => {
+        chosen = target.value;
+        update();
+        $("formulas").querySelector(":checked").focus();
+      });
+      $("copy").addEventListener("click", async () => {
+        const text = asText(result);
+        try {
+          await navigator.clipboard.writeText(text);
+          $("copied").textContent = "Copied.";
+        } catch {
+          $("text").value = text;
+          $("text").hidden = false;
+          $("text").select();
+          $("copied").textContent = "Copy this:";
+        }
+      });
+      $("print").addEventListener("click", () => window.print());
+      update();
+    </script>
+  </body>
+</html>
